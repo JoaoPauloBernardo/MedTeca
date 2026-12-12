@@ -278,11 +278,11 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Teste `SD-47: geometria do ícone` passa no Vitest (lê o SVG e confere canto, aro, fita e cores; confere que não há elemento `text`)
-- [ ] Teste `SD-47: a página declara o ícone da própria origem` passa nos três perfis
-- [ ] O ícone fica como em `.specs/features/sistema-de-design/captures/icone.png`, conferido no navegador
-- [ ] Gate check passes: o comando do portão e2e
-- [ ] Test count: nenhum teste some (no silent deletions)
+- [x] Teste `SD-47: geometria do ícone` passa no Vitest (lê o SVG e confere canto, aro, fita e cores; confere que não há elemento `text`)
+- [x] Teste `SD-47: a página declara o ícone da própria origem` passa nos três perfis
+- [x] O ícone fica como em `.specs/features/sistema-de-design/captures/icone.png`, conferido no navegador em 128, 60 e 40 px. O contorno do M saiu do arquivo woff2 da Literata instalado (instância wght 600, opsz 40, com o gvar e o avar aplicados), por um script de rascunho fora do repositório só com módulos do Node; desenhado por cima da letra de verdade em corpo 40, coincide
+- [x] Gate check passes: o comando do portão e2e (Vitest 51; Playwright 66)
+- [x] Test count: nenhum teste some (no silent deletions): Vitest 50 para 51, Playwright 63 para 66
 
 **Tests**: e2e
 **Gate**: e2e

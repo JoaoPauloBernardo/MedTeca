@@ -210,3 +210,21 @@ for (const [modo, esquema] of [
     });
   });
 }
+
+test("SD-47: a página declara o ícone da própria origem", async ({ page, baseURL }) => {
+  await page.goto("/");
+
+  // O ícone declarado é o /icone.svg servido pelo próprio app (RNF-96).
+  const icone = page.locator('link[rel="icon"]');
+  await expect(icone).toHaveCount(1);
+  await expect(icone).toHaveAttribute("type", "image/svg+xml");
+  const endereco = await icone.evaluate((link) => (link as HTMLLinkElement).href);
+  expect(endereco).toBe(`${new URL(baseURL ?? "").origin}/icone.svg`);
+
+  const resposta = await page.request.get(endereco);
+  expect(resposta.status()).toBe(200);
+  expect(resposta.headers()["content-type"]).toContain("image/svg+xml");
+  const conteudo = await resposta.text();
+  expect(conteudo).toContain('viewBox="0 0 120 120"');
+  expect(conteudo).not.toMatch(/<text[\s>]/);
+});
