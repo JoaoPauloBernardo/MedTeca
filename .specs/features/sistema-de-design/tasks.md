@@ -153,10 +153,10 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Teste `SD-05: conversão` passa: `oklch(100% 0 0)` vira branco, `oklch(0% 0 0)` vira preto, branco sobre preto dá 21:1 e um valor de referência intermediário bate com a CSS Color 4 com erro abaixo de 0,5%
-- [ ] Teste `SD-05: todos os pares de contraste passam nos dois modos` passa, listando no erro cada par reprovado com a razão medida
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Teste `SD-05: conversão` passa: `oklch(100% 0 0)` vira branco, `oklch(0% 0 0)` vira preto, branco sobre preto dá 21:1 e um valor de referência intermediário bate com a CSS Color 4 com erro abaixo de 0,5% (referências: vermelho `oklch(62.8% 0.2577 29.23)` e cinza `oklch(59.987% 0 0)`)
+- [x] Teste `SD-05: todos os pares de contraste passam nos dois modos` passa, listando no erro cada par reprovado com a razão medida (os pares mais justos batem com o documento: foco no claro 4,24:1, "Med" sobre a capa 4,73:1, atenção no claro 5,44:1)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 44 para 46
 
 **Tests**: unit
 **Gate**: frontend
