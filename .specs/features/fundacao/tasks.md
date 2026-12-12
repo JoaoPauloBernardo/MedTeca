@@ -669,10 +669,10 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_29_dependabot_semanal_agrupado` passa
-- [ ] Os ecossistemas `uv` e `docker-compose` conferidos na documentação do Dependabot na hora
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 22 tests pass (no silent deletions)
+- [x] `test_fund_29_dependabot_semanal_agrupado` passa (em `backend/tests/repositorio/test_repositorio.py`, que também recebe os testes do T30 e do T31)
+- [x] Os ecossistemas `uv` e `docker-compose` conferidos na documentação do Dependabot na hora (2026-12-12: os dois aparecem na tabela de suporte do `cooldown`, que para o `docker-compose` aceita só `default-days`; o exemplo de YAML da espera não veio na leitura, então vale conferir no primeiro pull request do Dependabot)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 22 tests pass (no silent deletions); 32 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
