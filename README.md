@@ -2,7 +2,7 @@
 
 Plataforma web de questões para estudantes de medicina, com conteúdo rastreável, revisado por pessoas e transparente sobre a origem de cada gabarito.
 
-> **Situação: preparando a implementação.** O planejamento foi aprovado até a Etapa 6, e a primeira funcionalidade, a fundação do projeto, está especificada em `.specs/features/fundacao/`. Ainda não há código implementado nem versão em uso. Esta página reflete a situação de 26/11/2026. A fonte da verdade sobre o que está decidido é o [registro de decisões](docs/decisions.md).
+> **Situação: em implementação.** A primeira funcionalidade, a fundação do projeto, foi concluída em 12/12/2026. Ela traz o ambiente de desenvolvimento em contêineres, uma API mínima com a rota de saúde (`/api/saude`), uma página inicial que mostra se o servidor está no ar e a integração contínua com os portões de qualidade e segurança. As funcionalidades do MVP para estudantes e para a equipe editorial ainda não existem, e não há versão em uso. Esta página reflete a situação de 12/12/2026. A fonte da verdade sobre o que está decidido é o [registro de decisões](docs/decisions.md).
 
 ## Visão geral
 
@@ -97,7 +97,37 @@ Escolhas aprovadas na Etapa 3. O raciocínio de cada uma está no [registro de d
 | Qualidade e cadeia de suprimentos | Toda mudança por pull request, com revisão do código e merge manual pelo usuário; dependências com lockfile e espera de 7 dias; inventário (SBOM) de cada imagem; CodeQL, varredura de segredos e OWASP ZAP | D-034 |
 | Idioma | Interface em português do Brasil | D-016 |
 
-As versões exatas das bibliotecas são fixadas no início da implementação.
+Versões fixadas na fundação: Python 3.15, Django 6.1, Django Ninja 1.8, PostgreSQL 18.6, Node 26, React 19, TypeScript 5.9, Vite 8 e Playwright 1.65. A fonte da verdade são os lockfiles (`backend/uv.lock` e `frontend/pnpm-lock.yaml`) e as imagens fixadas por digest em `docker/` e no `compose.yaml`.
+
+## Como rodar localmente
+
+Tudo roda em contêineres: não é preciso instalar Python, Node nem PostgreSQL no computador.
+
+1. Instale e abra o [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+2. Na pasta do projeto, suba o banco, a API e o frontend:
+
+   ```bash
+   docker compose up
+   ```
+
+3. Abra `http://localhost:5173`. A página deve mostrar "Servidor no ar".
+
+**Editar no VS Code.** Instale a extensão Dev Containers, abra a pasta do projeto e escolha "Reopen in Container". O editor passa a rodar dentro do contêiner, com autocompletar, testes e depuração de Python e TypeScript.
+
+**Rodar os portões de qualidade**, os mesmos do CI:
+
+```bash
+docker compose run --rm dev scripts/portoes-backend.sh
+docker compose run --rm dev scripts/portoes-frontend.sh
+```
+
+Os testes de ponta a ponta (Playwright e axe-core) precisam do banco, da API e do frontend de pé, com o `docker compose up` rodando em outro terminal:
+
+```bash
+docker compose --profile e2e run --rm e2e
+```
+
+O contêiner não recebe chaves SSH, credenciais do GitHub nem a configuração do Git: commits e pushes são feitos fora dele. O script `scripts/conferir-isolamento.sh` confere isso.
 
 ## Organização dos componentes
 
@@ -181,7 +211,7 @@ A segurança e a privacidade foram definidas na Etapa 6. As contas e o acesso (D
 
 ## Situação atual
 
-Situação em 26/11/2026:
+Situação em 12/12/2026:
 
 | Etapa | Situação |
 |---|---|
@@ -191,7 +221,14 @@ Situação em 26/11/2026:
 | 4. Modelagem conceitual dos dados | Aprovada |
 | 5. Identidade visual, UX e fluxos de navegação | Aprovada |
 | 6. Segurança, qualidade e infraestrutura | Aprovada em 26/11/2026: contas e acesso, permissões e privacidade, LGPD, registros e monitoramento, infraestrutura e operação, qualidade e cadeia de suprimentos. As verificações técnicas e as questões jurídicas seguem abertas e impedem o beta, não a implementação |
-| 7. Preparação para implementação | Resumida à ordem de construção (D-036) e à spec da fundação, aprovadas em 26/11/2026; a fundação está em implementação |
+| 7. Preparação para implementação | Resumida à ordem de construção (D-036) e à spec da fundação, aprovadas em 26/11/2026 |
+
+**Implementação**, na ordem da D-036:
+
+| Funcionalidade | Situação |
+|---|---|
+| Fundação: ambiente, API mínima, página inicial e integração contínua | Concluída em 12/12/2026 |
+| Sistema de design | Próxima |
 
 **Decisões ainda pendentes:**
 
@@ -217,7 +254,7 @@ A situação atualizada de cada decisão está sempre no [registro de decisões]
 
 **Depois do planejamento:**
 
-- **Implementação por funcionalidade.** Cada funcionalidade ganha uma especificação própria, testes e aprovação antes de ser construída (D-017). A implementação só começa com autorização explícita.
+- **Implementação por funcionalidade**, na ordem da D-036. Cada funcionalidade ganha uma especificação própria, testes e aprovação antes de ser construída (D-017). A fundação está concluída; a próxima é o sistema de design.
 - **Beta fechado** por convite, sem data fixa (D-021), apenas com conteúdo de autorização comprovada (D-019).
 - **Abertura ao público** depois de resolvidas a origem e o licenciamento do conteúdo (D-002) e a revisão clínica (D-003). A cobrança vem depois.
 
@@ -231,6 +268,8 @@ A situação atualizada de cada decisão está sempre no [registro de decisões]
 | [docs/design-e-ux.md](docs/design-e-ux.md) | Identidade visual, sistema de design, tom de voz, navegação, fluxos e tamanhos de tela, com os requisitos atendidos por tela |
 | [docs/design/](docs/design/) | Referência visual da Etapa 5: identidade, sistema de design e navegação, em páginas HTML para abrir no navegador. Não é código do app |
 | [docs/seguranca-e-privacidade.md](docs/seguranca-e-privacidade.md) | Segurança e privacidade da Etapa 6, por bloco: contas e acesso (bloco 1), permissões e privacidade (bloco 2), LGPD (bloco 3), registros e monitoramento (bloco 4), infraestrutura e operação (bloco 5) e qualidade e cadeia de suprimentos (bloco 6), com as autorizações recorrentes, as verificações, as questões jurídicas e as inconsistências já resolvidas |
+| [.specs/](.specs/) | Uma pasta por funcionalidade, com a especificação, o desenho técnico, as tarefas, as provas de cada critério e a verificação independente |
+| [SECURITY.md](SECURITY.md) | Como relatar uma falha de segurança pelo canal privado do GitHub |
 | [docs/adr/](docs/adr/) | Registros de decisões de arquitetura (ADRs) com o raciocínio completo das decisões mais importantes. Cada ADR tem link no registro de decisões |
 
 As decisões passam por estes estados: **Pendente → Proposta → Aprovada → Substituída**, e as propostas recusadas ficam como **Descartada**. Cada requisito tem um ID; a especificação de cada funcionalidade e os seus testes citam esse ID, ligando o que foi pedido ao que foi verificado (D-026).
