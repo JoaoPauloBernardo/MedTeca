@@ -608,10 +608,10 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_23_acoes_fixadas_por_sha`, `test_fund_24_permissoes_minimas`, `test_fund_25_checkout_sem_credenciais`, `test_fund_25_sem_pull_request_target` e `test_fund_28_artefatos_ate_14_dias` passam
-- [ ] O zizmor passa sem achados
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 19 tests pass (no silent deletions)
+- [x] `test_fund_23_acoes_fixadas_por_sha`, `test_fund_24_permissoes_minimas`, `test_fund_25_checkout_sem_credenciais`, `test_fund_25_sem_pull_request_target` e `test_fund_28_artefatos_ate_14_dias` passam (e `test_ha_workflows`, para os outros não passarem com a pasta vazia)
+- [x] O zizmor passa sem achados (e acusa 5 achados altos numa cópia com `actions/checkout@v7` no lugar do commit); o gitleaks varreu os 72 commits do histórico sem achar segredo
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 19 tests pass (no silent deletions). Na prática, 24 funções de teste e 29 execuções no backend. Ações: checkout 7.0.1 e upload-artifact 7.0.2, publicadas há mais de 7 dias; gitleaks 8.30.1 por digest. No CI, cada job libera escrita nas três pastas montadas antes de rodar, porque o checkout é do UID 1001 e o contêiner roda como 1000 (achado 4 da revisão da fase 4)
 
 **Tests**: unit
 **Gate**: backend
@@ -629,9 +629,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_26_revisao_de_dependencias_configurada` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 20 tests pass (no silent deletions)
+- [x] `test_fund_26_revisao_de_dependencias_configurada` passa (confere a lista exata da seção 6.E.7 e que o modo só de aviso está desligado). As exceções aprovadas entram por nome de pacote (`allow-dependencies-licenses`), com os pacotes do lightningcss de cada plataforma que estão no lockfile. Se o GitHub não ler o `uv.lock`, as dependências do Python ficam de fora (V39)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 20 tests pass (no silent deletions); 30 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
@@ -649,9 +649,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_27_codeql_linguagens_e_agenda` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 21 tests pass (no silent deletions)
+- [x] `test_fund_27_codeql_linguagens_e_agenda` passa (CodeQL 4.39.5, fixado pelo commit; segunda-feira, 6h17 UTC; zizmor sem achados). Se o repositório tiver a configuração padrão do CodeQL ligada no GitHub, ela precisa ser desligada para este workflow valer (ato do usuário)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 21 tests pass (no silent deletions); 31 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
@@ -669,10 +669,10 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_29_dependabot_semanal_agrupado` passa
-- [ ] Os ecossistemas `uv` e `docker-compose` conferidos na documentação do Dependabot na hora
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 22 tests pass (no silent deletions)
+- [x] `test_fund_29_dependabot_semanal_agrupado` passa (em `backend/tests/repositorio/test_repositorio.py`, que também recebe os testes do T30 e do T31)
+- [x] Os ecossistemas `uv` e `docker-compose` conferidos na documentação do Dependabot na hora (2026-12-12: os dois aparecem na tabela de suporte do `cooldown`, que para o `docker-compose` aceita só `default-days`; o exemplo de YAML da espera não veio na leitura, então vale conferir no primeiro pull request do Dependabot)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 22 tests pass (no silent deletions); 32 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
@@ -690,9 +690,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_30_security_md_aponta_relato_privado` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 23 tests pass (no silent deletions)
+- [x] `test_fund_30_security_md_aponta_relato_privado` passa. Ligar o relato privado de vulnerabilidades nas configurações do repositório é ato do usuário
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 23 tests pass (no silent deletions); 33 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
@@ -710,9 +710,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_31_modelo_com_7_itens` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 24 tests pass (no silent deletions)
+- [x] `test_fund_31_modelo_com_7_itens` passa (confere os 7 títulos, na ordem da seção 6.C.6)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 24 tests pass (no silent deletions); 34 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
@@ -820,6 +820,7 @@ Proof: run backend | test_fund_25_sem_pull_request_target PASSED
 
 **C26** - A revisão de dependências roda em pull request, com `fail-on-severity: high` e a lista de licenças da seção 6.E.7 (FUND-26, P1 CI AC 5)
 Proof: run backend | test_fund_26_revisao_de_dependencias_configurada PASSED
+Proof: run backend | test_fund_26_excecoes_de_licenca_so_em_ferramentas PASSED
 
 **C27** - O CodeQL roda em pull request e toda semana, para Python, JavaScript/TypeScript e Actions (FUND-27, P1 CI AC 6)
 Proof: run backend | test_fund_27_codeql_linguagens_e_agenda PASSED
@@ -829,6 +830,7 @@ Proof: run backend | test_fund_28_artefatos_ate_14_dias PASSED
 
 **C29** - Dependabot semanal para uv, pnpm, Docker, Docker Compose e ações, agrupado e com espera de 7 dias (FUND-29, P1 Manutenção AC 1)
 Proof: run backend | test_fund_29_dependabot_semanal_agrupado PASSED
+Proof: run backend | test_fund_29_nenhuma_imagem_fixada_nos_workflows PASSED
 
 **C30** - O `SECURITY.md` aponta o relato privado de vulnerabilidades do GitHub (FUND-30, P1 Manutenção AC 2)
 Proof: run backend | test_fund_30_security_md_aponta_relato_privado PASSED
@@ -852,8 +854,8 @@ Proof: walk - no terminal do VS Code dentro do contêiner, `scripts/conferir-iso
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** "Pode apagar" (2026-11-26): apagar os sockets velhos do Docker Desktop. Eles não se apagaram (erro 1920); as pastas `run` e `docker-secrets-engine` foram renomeadas, e o Docker passou a ser aberto só pelo usuário. "Aceito, com versão fixa" (2026-11-26): extensões do VS Code do Marketplace, com versão fixa, espera de 7 dias e atualização automática desligada pelo usuário; fixadas no `devcontainer.json` (ms-python.python 2026.10.0, ms-python.vscode-pylance 2026.4.1, ms-python.debugpy 2026.6.0, ms-python.vscode-python-envs 1.44.0, charliermarsh.ruff 2026.96.0, dbaeumer.vscode-eslint 3.0.34, esbenp.prettier-vscode 12.4.0, vitest.explorer 1.52.2). A sintaxe `id@versão` é conferida no walk da fase 4. "Aceito nas ferramentas" (2026-11-27): licenças BlueOak-1.0.0, CC-BY-4.0 e Python-2.0 só em ferramentas de desenvolvimento do frontend, registradas no `pnpm-workspace.yaml`. "Barrar qualquer WCAG A/AA" (2026-11-27): o FUND-16 passa a barrar qualquer violação das regras WCAG A e AA do axe-core, de qualquer gravidade, e só as sérias e críticas nas boas práticas.
-**Dispatched:** revisão independente da fase 1 (sessão sem o contexto do autor, com revisão de segurança), sobre `06b1347` - returned: 3 achados importantes e 7 menores; tratados de `8ebc56c` a este commit, e o das extensões do VS Code (fonte fora da seção 6.E.1) levado ao usuário. Revisão independente da fase 2, sobre `9258924` - returned: nada importante, 7 achados menores; 1, 2 e 5 corrigidos (`4f0650a`, `0135f03`, `79f89a0`), 3, 4, 6 e 7 registrados como cuidados para Contas e Publicação no `design.md`. Revisão independente da fase 3, sobre `0b635ec` - returned: 3 achados importantes e 5 menores; o 2 a 8 corrigidos de `f22f651` a `67dea2f` e nas caixas do T13 e do T18; o 1 (licenças BlueOak-1.0.0, CC-BY-4.0 e Python-2.0 em ferramentas de desenvolvimento) levado ao usuário, e o lightningcss (MPL-2.0) registrado com motivo; o CSRF_TRUSTED_ORIGINS do desenvolvimento entra nos cuidados para Contas. Revisão independente da fase 4, sobre `5ecda7d` - returned: 4 achados importantes e 6 menores; corrigidos de `7ae7e42` a este commit; o 2 em parte (a regra de tamanho de alvo da WCAG 2.2 passou a rodar; o corte do FUND-16 em violações sérias e críticas levado ao usuário) e o 4 com o build em /tmp e um cuidado para o T26.
-**Walked:** FUND-01 visto no navegador do app no T22 (`docker compose up`, `http://localhost:5173`, "MedTeca" e "Servidor no ar"). FUND-32 a FUND-34 feitos pelo usuário no VS Code 1.146 com a extensão Dev Containers 0.486.0, depois de desligar `dev.containers.copyGitConfig`, `dev.containers.gitCredentialHelperConfigLocation` e `dev.containers.dockerCredentialHelper`: "Reopen in Container" abriu o editor no contêiner; o script de isolamento, depois de aceitar o volume `/vscode`, deu `ok`; autocompletar de Python e TypeScript, testes e depuração pelo painel de testes funcionaram ("ja testei e ta tudo certo", 2026-12-12). O FUND-22 fica para o pull request da fase 5.
+**Dispatched:** revisão independente da fase 1 (sessão sem o contexto do autor, com revisão de segurança), sobre `06b1347` - returned: 3 achados importantes e 7 menores; tratados de `8ebc56c` a este commit, e o das extensões do VS Code (fonte fora da seção 6.E.1) levado ao usuário. Revisão independente da fase 2, sobre `9258924` - returned: nada importante, 7 achados menores; 1, 2 e 5 corrigidos (`4f0650a`, `0135f03`, `79f89a0`), 3, 4, 6 e 7 registrados como cuidados para Contas e Publicação no `design.md`. Revisão independente da fase 3, sobre `0b635ec` - returned: 3 achados importantes e 5 menores; o 2 a 8 corrigidos de `f22f651` a `67dea2f` e nas caixas do T13 e do T18; o 1 (licenças BlueOak-1.0.0, CC-BY-4.0 e Python-2.0 em ferramentas de desenvolvimento) levado ao usuário, e o lightningcss (MPL-2.0) registrado com motivo; o CSRF_TRUSTED_ORIGINS do desenvolvimento entra nos cuidados para Contas. Revisão independente da fase 4, sobre `5ecda7d` - returned: 4 achados importantes e 6 menores; corrigidos de `7ae7e42` a este commit; o 2 em parte (a regra de tamanho de alvo da WCAG 2.2 passou a rodar; o corte do FUND-16 em violações sérias e críticas levado ao usuário) e o 4 com o build em /tmp e um cuidado para o T26. Fase 5 (2026-12-12): `check_proofs.py` em `c4cfcf2` deu 53 provas verdes; despachados juntos o Verifier da TLC (sessão sem o contexto do autor, com `validate.md`) e a revisão de segurança dos workflows e da cadeia de suprimentos (guiada pela skill owasp-security-audit), sobre `b453846..HEAD` - returned: o Verifier com 5 achados (testes do C24, C26, C27 e C29 mais frouxos que o critério; dependências de desenvolvimento fora da revisão; imagem do gitleaks fora do Dependabot), e a revisão de segurança com 1 achado médio (o mesmo das dependências de desenvolvimento) e 6 baixos. Fechados em `81da3b8`; os que ficam para depois foram para os cuidados do `design.md`. `check_proofs.py` em `fce04f4`: 55 provas verdes; `validate_verification.py`: 0 erros. Lições L-001 a L-005 registradas. O walk do FUND-22 acontece na página de checagens do pull request.
+**Walked:** FUND-01 visto no navegador do app no T22 (`docker compose up`, `http://localhost:5173`, "MedTeca" e "Servidor no ar"). FUND-32 a FUND-34 feitos pelo usuário no VS Code 1.146 com a extensão Dev Containers 0.486.0, depois de desligar `dev.containers.copyGitConfig`, `dev.containers.gitCredentialHelperConfigLocation` e `dev.containers.dockerCredentialHelper`: "Reopen in Container" abriu o editor no contêiner; o script de isolamento, depois de aceitar o volume `/vscode`, deu `ok`; autocompletar de Python e TypeScript, testes e depuração pelo painel de testes funcionaram ("ja testei e ta tudo certo", 2026-12-12). FUND-22 (2026-12-12): na página de checagens do pull request #12, em `16f4227`, as 10 checagens verdes: `backend`, `frontend`, `e2e`, `workflows`, `segredos`, `dependencias` e `codeql` (python, javascript-typescript e actions). A `dependencias` falhou na primeira rodada com "Forbidden", porque o grafo de dependências estava desligado no repositório; o usuário o ligou e rodou o job de novo ("os 10 jobs passaram"). Com o grafo ligado, a página de dependências lista os pacotes do `backend/uv.lock` (ecossistema pip), então a revisão de dependências cobre o Python (V39).
 
 ---
 

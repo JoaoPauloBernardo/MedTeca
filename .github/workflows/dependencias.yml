@@ -1,0 +1,55 @@
+# Revisão de dependências do GitHub (FUND-26; seções 6.E.6 e 6.E.7 de
+# docs/seguranca-e-privacidade.md): em cada pull request, uma dependência
+# nova ou atualizada com falha alta ou crítica, ou com licença fora da lista,
+# barra o pull request.
+name: Dependências
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: dependencias-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependencias:
+    name: dependencias
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          # As ferramentas de desenvolvimento rodam código no CI e no
+          # contêiner do usuário: entram na revisão como as de produção.
+          fail-on-scopes: runtime, development, unknown
+          # Licenças que entram direto (seção 6.E.7).
+          allow-licenses: >-
+            MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC, 0BSD, PSF-2.0,
+            Zlib, CC0-1.0, OFL-1.1
+          # Exceções aprovadas pacote a pacote, com o motivo registrado:
+          # - psycopg e psycopg-binary (LGPL-3.0) e pathspec (MPL-2.0): no
+          #   backend/pyproject.toml;
+          # - axe-core, @axe-core/playwright e lightningcss (MPL-2.0), e
+          #   lru-cache, minimatch e @isaacs/nonrecursive-glob-match
+          #   (BlueOak-1.0.0), caniuse-lite (CC-BY-4.0) e argparse
+          #   (Python-2.0), só em ferramentas: no frontend/pnpm-workspace.yaml.
+          allow-dependencies-licenses: >-
+            pkg:pypi/psycopg, pkg:pypi/psycopg-binary, pkg:pypi/pathspec,
+            pkg:npm/axe-core, pkg:npm/%40axe-core/playwright,
+            pkg:npm/lightningcss, pkg:npm/lightningcss-android-arm64,
+            pkg:npm/lightningcss-darwin-arm64, pkg:npm/lightningcss-darwin-x64,
+            pkg:npm/lightningcss-freebsd-x64,
+            pkg:npm/lightningcss-linux-arm-gnueabihf,
+            pkg:npm/lightningcss-linux-arm64-gnu,
+            pkg:npm/lightningcss-linux-arm64-musl,
+            pkg:npm/lightningcss-linux-x64-gnu,
+            pkg:npm/lightningcss-linux-x64-musl,
+            pkg:npm/lightningcss-win32-arm64-msvc,
+            pkg:npm/lightningcss-win32-x64-msvc,
+            pkg:npm/lru-cache, pkg:npm/minimatch,
+            pkg:npm/%40isaacs/nonrecursive-glob-match,
+            pkg:npm/caniuse-lite, pkg:npm/argparse

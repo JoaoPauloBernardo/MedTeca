@@ -1,0 +1,58 @@
+# Atualizações automáticas (FUND-29; seção 6.E.5 de
+# docs/seguranca-e-privacidade.md): semanais, um pull request por
+# ecossistema, com espera de 7 dias para versões novas. As atualizações de
+# segurança chegam na hora (a espera não vale para elas). Nenhuma entra sem a
+# revisão e o merge do usuário.
+version: 2
+
+updates:
+  - package-ecosystem: uv
+    directory: /backend
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns: ["*"]
+
+  # O ecossistema npm do Dependabot cobre o pnpm.
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      frontend:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      imagens:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      compose:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      acoes:
+        patterns: ["*"]

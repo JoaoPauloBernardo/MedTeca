@@ -1,0 +1,120 @@
+# Portões do CI (seção 6.D de docs/seguranca-e-privacidade.md; D-027 e D-034).
+# Cada job monta a imagem de desenvolvimento e roda, dentro dos contêineres,
+# os mesmos scripts que o usuário roda no computador dele. Nenhum segredo é
+# usado aqui.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# Um commit novo no pull request cancela a rodada anterior; na main, cada
+# commit roda até o fim, para todos terem o veredito completo.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    name: backend
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # O checkout é do usuário do executor (UID 1001) e o contêiner roda
+      # como UID 1000: as três pastas montadas com escrita precisam aceitá-lo.
+      # O executor é descartado no fim do job.
+      - name: Libera escrita do contêiner nas pastas montadas
+        run: chmod -R a+rwX backend frontend scripts
+      - name: Monta a imagem de desenvolvimento
+        run: docker compose build dev
+      - name: Portões do backend
+        run: docker compose run --rm -T dev scripts/portoes-backend.sh
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Libera escrita do contêiner nas pastas montadas
+        run: chmod -R a+rwX backend frontend scripts
+      - name: Monta a imagem de desenvolvimento
+        run: docker compose build dev
+      - name: Portões do frontend
+        run: docker compose run --rm -T dev scripts/portoes-frontend.sh
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Libera escrita do contêiner nas pastas montadas
+        run: chmod -R a+rwX backend frontend scripts
+      - name: Monta a imagem de desenvolvimento
+        run: docker compose build dev
+      - name: Sobe o banco, a API e o frontend
+        run: docker compose up -d --wait db api web
+      - name: Testes de ponta a ponta (Playwright e axe-core)
+        run: docker compose --profile e2e run --rm -T e2e
+      # Só com dados fictícios (RNF-84); guardado por 14 dias.
+      - name: Guarda o relatório do Playwright se falhar
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: relatorio-playwright
+          path: frontend/playwright-report
+          retention-days: 14
+          if-no-files-found: ignore
+
+  workflows:
+    name: workflows
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Libera escrita do contêiner nas pastas montadas
+        run: chmod -R a+rwX backend frontend scripts
+      - name: Monta a imagem de desenvolvimento
+        run: docker compose build dev
+      # Pela raiz do repositório, o zizmor lê os workflows e o dependabot.yml.
+      # Sem rede: os commits das ações são conferidos contra as tags ao fixar.
+      - name: zizmor (análise dos workflows e do Dependabot)
+        run: docker compose run --rm -T dev sh -c "cd backend && uv sync --locked && uv run zizmor --offline --config ../.github/zizmor.yml .."
+
+  segredos:
+    name: segredos
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # A imagem vem de docker/gitleaks.Dockerfile (fixada por digest e
+      # atualizada pelo Dependabot); varre todo o histórico, sem rede
+      # (seção 6.G.2).
+      - name: Monta a imagem do gitleaks
+        run: docker build --quiet --tag medteca-gitleaks - < docker/gitleaks.Dockerfile
+      - name: gitleaks (segredos no histórico)
+        run: >-
+          docker run --rm --network none --user "$(id -u):$(id -g)"
+          -v "$PWD:/repo:ro" medteca-gitleaks
+          git /repo --redact --verbose
