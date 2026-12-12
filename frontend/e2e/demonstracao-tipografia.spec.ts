@@ -67,12 +67,16 @@ test("SD-07: com a letra em 200%, todo texto dobra e a leitura passa de 17 para 
   page,
 }) => {
   const secao = await abrir(page);
+  const tituloDaPagina = page.getByRole("heading", { level: 1 });
+  const tituloAntes = parseFloat((await tipo(tituloDaPagina)).tamanho);
   // A letra do aparelho em 200% é o tamanho de fonte padrão da raiz em dobro;
   // tudo em rem acompanha.
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
 
+  // O título da página, que muda de tamanho com a largura da tela, também dobra.
+  expect(parseFloat((await tipo(tituloDaPagina)).tamanho)).toBeCloseTo(tituloAntes * 2, 1);
   for (const papel of PAPEIS) {
     expect((await tipo(secao.getByText(papel.exemplo))).tamanho, papel.exemplo).toBe(
       `${String(papel.px * 2)}px`,
@@ -102,14 +106,29 @@ async function caracteresPorLinha(elemento: Locator): Promise<number[]> {
   });
 }
 
-test("SD-08: uma linha do texto de leitura não passa de 68 caracteres", async ({ page }) => {
+test("SD-08: o texto de leitura fica em cerca de 68 caracteres por linha, nenhuma acima de 75", async ({
+  page,
+}) => {
   const secao = await abrir(page);
   const leitura = secao.getByText("[FICTÍCIO] Texto de leitura");
 
   const linhas = await caracteresPorLinha(leitura);
+  // A coluna só chega à medida quando a tela tem espaço para ela.
+  const naMedida = await leitura.evaluate(
+    (no) => no.getBoundingClientRect().width >= 34 * parseFloat(getComputedStyle(no).fontSize) - 1,
+  );
 
-  // O texto tem mais de 68 caracteres; na tela larga do Chromium, sem o
-  // limite, caberia numa linha só.
+  // A medida é uma largura (34em), não uma contagem de letras: num texto
+  // comum, a linha mais longa fica perto de 68. Sem o limite, a coluna da
+  // tela larga do Chromium passaria de 90 caracteres por linha.
   expect(linhas.length).toBeGreaterThanOrEqual(2);
-  expect(Math.max(...linhas)).toBeLessThanOrEqual(68);
+  expect(Math.max(...linhas)).toBeLessThanOrEqual(75);
+  // Na tela larga do Chromium a coluna chega à medida; o limite de baixo
+  // é conferido ao menos ali.
+  if (test.info().project.name === "chromium") {
+    expect(naMedida).toBe(true);
+  }
+  if (naMedida) {
+    expect(Math.max(...linhas)).toBeGreaterThanOrEqual(60);
+  }
 });

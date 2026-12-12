@@ -7,7 +7,8 @@ import { expect, test } from "vitest";
 // Geometria do ícone da aba (SD-47), pela seção 1 de docs/design-e-ux.md:
 // grade de 120, canto 27 com fio de borda, aro de raio 34 e traço 5, M com 40
 // de corpo e fita de x = 80 a 93 até y = 23,5, com recorte em V até y = 18.
-// O Vitest roda na pasta do frontend.
+// O teste roda no jsdom, onde import.meta.url não é um caminho de arquivo; o
+// Vitest roda na pasta do frontend.
 const texto = readFileSync(join(process.cwd(), "public", "icone.svg"), "utf-8");
 const svg = new DOMParser().parseFromString(texto, "image/svg+xml").documentElement;
 

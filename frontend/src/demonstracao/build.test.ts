@@ -30,6 +30,8 @@ test("SD-38: o build não leva a demonstração nem o código dela", { timeout: 
   await build({
     root: raizDoFrontend,
     configFile: join(raizDoFrontend, "vite.config.ts"),
+    // O Vitest roda em modo de teste; o build aqui é o de produção.
+    mode: "production",
     logLevel: "silent",
     build: { outDir: saida, emptyOutDir: true },
   });

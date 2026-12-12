@@ -115,6 +115,39 @@ test("SD-09: a Literata e a Figtree carregam da própria origem, sem pedido a ou
   expect(deOutraOrigem).toEqual([]);
 });
 
+test("SD-09: uma letra grega na leitura carrega o grego da Literata da própria origem", async ({
+  page,
+  baseURL,
+}) => {
+  const origemDaPagina = new URL(baseURL ?? "").origin;
+  const arquivosDeFonte: string[] = [];
+  page.on("request", (requisicao) => {
+    if (/\.woff2(\?|$)/.test(requisicao.url())) arquivosDeFonte.push(requisicao.url());
+  });
+
+  await page.goto("/");
+  await expect(page.getByRole("status")).toHaveText("Servidor no ar");
+  const grego = await page.evaluate(async () => {
+    const texto = document.createElement("p");
+    texto.style.fontFamily = '"Literata Variable", serif';
+    texto.textContent = "[FICTÍCIO] β-hCG e TNF-α";
+    document.body.append(texto);
+    await document.fonts.load('400 16px "Literata Variable"', "βα");
+    await document.fonts.ready;
+    return [...document.fonts]
+      .filter((face) => face.family.replace(/"/g, "") === "Literata Variable")
+      .map((face) => ({ faixa: face.unicodeRange, situacao: face.status }));
+  });
+
+  // A face com a faixa do grego (começa em U+370) carregou.
+  expect(grego.some((face) => /^U\+0?370/i.test(face.faixa) && face.situacao === "loaded")).toBe(
+    true,
+  );
+  const doGrego = arquivosDeFonte.filter((url) => url.includes("literata-greek"));
+  expect(doGrego.length).toBeGreaterThan(0);
+  expect(doGrego.every((url) => new URL(url).origin === origemDaPagina)).toBe(true);
+});
+
 test("SD-10: com os arquivos das fontes bloqueados, o texto aparece na fonte de reserva", async ({
   page,
 }) => {
@@ -143,7 +176,8 @@ test("SD-10: com os arquivos das fontes bloqueados, o texto aparece na fonte de 
   const caixa = await titulo.boundingBox();
   expect(caixa?.width ?? 0).toBeGreaterThan(0);
   expect(caixa?.height ?? 0).toBeGreaterThan(0);
+  // A pilha da leitura termina na reserva serifada, não na sem serifa.
   expect(await titulo.evaluate((elemento) => getComputedStyle(elemento).fontFamily)).toMatch(
-    /serif$/,
+    /(^|,\s*)serif$/,
   );
 });

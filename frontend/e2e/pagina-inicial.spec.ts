@@ -195,8 +195,16 @@ for (const [modo, esquema] of [
           papel: corpo.backgroundColor,
           tinta: corpo.color,
           fonteDoTexto: situacao.fontFamily.split(",")[0]?.replace(/"/g, "").trim(),
-          literata: document.fonts.check('600 16px "Literata Variable"'),
-          figtree: document.fonts.check('400 16px "Figtree Variable"'),
+          // fonts.check() dá true quando nenhuma @font-face existe; por isso
+          // a prova é haver uma face de cada família já carregada.
+          literata: [...document.fonts].some(
+            (face) =>
+              face.family.replace(/"/g, "") === "Literata Variable" && face.status === "loaded",
+          ),
+          figtree: [...document.fonts].some(
+            (face) =>
+              face.family.replace(/"/g, "") === "Figtree Variable" && face.status === "loaded",
+          ),
         };
       });
 
@@ -227,4 +235,18 @@ test("SD-47: a página declara o ícone da própria origem", async ({ page, base
   const conteudo = await resposta.text();
   expect(conteudo).toContain('viewBox="0 0 120 120"');
   expect(conteudo).not.toMatch(/<text[\s>]/);
+});
+
+test("SD-07: com a letra em 200%, o nome escrito dobra", async ({ page }) => {
+  await page.goto("/");
+  const nome = page.getByRole("heading", { level: 1, name: "MedTeca" });
+  const tamanho = () => nome.evaluate((titulo) => parseFloat(getComputedStyle(titulo).fontSize));
+  const antes = await tamanho();
+
+  // A letra do aparelho em 200% é o tamanho de fonte padrão da raiz em dobro.
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+
+  expect(await tamanho()).toBeCloseTo(antes * 2, 1);
 });

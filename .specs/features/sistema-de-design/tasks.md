@@ -29,7 +29,7 @@ Regras do projeto que valem junto (D-034, seção 6.C):
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `frontend/src/estilos/tokens.css` | Cores (claro, escuro, `prefers-color-scheme` e `data-aparencia`), tipografia, espaço, cantos, alvo de toque e movimento, como propriedades CSS |
+| `frontend/src/estilos/tokens.css` | Cores em `light-dark(claro, escuro)`, com o modo escolhido pelo `color-scheme` da raiz, que `data-aparencia` fixa, tipografia, espaço, cantos, alvo de toque e movimento, como propriedades CSS |
 | `frontend/src/estilos/base.css` | Fontes, papel e tinta no `body`, anel de foco, papéis tipográficos (classes `.t-figura`, `.t-titulo`, `.t-secao`, `.t-leitura`, `.t-interface`, `.t-apoio`, `.t-nota`) e a regra de movimento reduzido |
 | `frontend/src/estilos/contraste.ts` | Conversão de oklch para sRGB, mistura em oklab e razão de contraste da WCAG; usado pelos testes |
 | `frontend/src/componentes/<Nome>/` | `<Nome>.tsx`, `<Nome>.module.css` e `<Nome>.test.tsx` de cada componente, sobre React Aria Components |
@@ -604,16 +604,18 @@ Proof: run frontend | ✓ SD-05: todos os pares de contraste passam nos dois mod
 Proof: run frontend | ✓ SD-06
 Proof: run e2e | ✓ [chromium] SD-06: papéis tipográficos aplicados
 
-**C7** - Com a letra em 200%, o texto de leitura passa de 17 px para 34 px (SD-07, P1 Tokens AC 7)
-Proof: run e2e | ✓ [chromium] SD-07
-Proof: run e2e | ✓ [webkit-iphone] SD-07
+**C7** - Com a letra em 200%, o texto de leitura passa de 17 px para 34 px, e os títulos de nível 1 das duas páginas dobram (SD-07, P1 Tokens AC 7)
+Proof: run e2e | ✓ [chromium] SD-07: com a letra em 200%, todo texto dobra
+Proof: run e2e | ✓ [webkit-iphone] SD-07: com a letra em 200%, todo texto dobra
+Proof: run e2e | ✓ [chromium] SD-07: com a letra em 200%, o nome escrito dobra
 
-**C8** - Uma linha do texto de leitura não passa de 68 caracteres (SD-08, P1 Tokens AC 8)
+**C8** - O texto de leitura fica em cerca de 68 caracteres por linha, nenhuma acima de 75 (SD-08, P1 Tokens AC 8)
 Proof: run e2e | ✓ [chromium] SD-08
 
-**C9** - A Literata e a Figtree carregam da própria origem, sem nenhum pedido a outra origem (SD-09, P1 Tokens AC 9)
-Proof: run e2e | ✓ [chromium] SD-09
-Proof: run e2e | ✓ [webkit-iphone] SD-09
+**C9** - A Literata (latino e grego) e a Figtree carregam da própria origem, sem nenhum pedido a outra origem (SD-09, P1 Tokens AC 9)
+Proof: run e2e | ✓ [chromium] SD-09: a Literata e a Figtree
+Proof: run e2e | ✓ [webkit-iphone] SD-09: a Literata e a Figtree
+Proof: run e2e | ✓ [chromium] SD-09: uma letra grega
 
 **C10** - Com os arquivos das fontes bloqueados, o texto aparece na fonte de reserva, visível, e as fontes declaram `font-display: swap` (SD-10, P1 Tokens AC 10)
 Proof: run e2e | ✓ [chromium] SD-10
@@ -790,7 +792,7 @@ Proof: run e2e | ✓ [webkit-ipad] SD-48: escuro: FUND-16
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch worker 1 (fase 1, T1 a T9), na branch `feat/sistema-de-design-tokens`, a partir do commit da spec e das tarefas
+**Dispatched:** batch worker 1 (fase 1, T1 a T9), na branch `feat/sistema-de-design-tokens`, a partir do commit da spec e das tarefas; returned (T1 a T9 em 65e980a); revisão independente da fase 1 feita, achados corrigidos no commit seguinte
 **Walked:** none
 
 ---
