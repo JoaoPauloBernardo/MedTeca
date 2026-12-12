@@ -236,9 +236,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Teste `SD-38: o build não leva a demonstração` passa; ele também confere que a saída tem `index.html`, para não passar com um build vazio
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Teste `SD-38: o build não leva a demonstração` passa; ele também confere que a saída tem `index.html`, para não passar com um build vazio (roda o `build` do Vite com o `vite.config.ts` do projeto numa pasta temporária e procura o nome e os textos da demonstração em cada HTML, JS e CSS)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 48 para 49
 
 **Tests**: unit
 **Gate**: frontend
