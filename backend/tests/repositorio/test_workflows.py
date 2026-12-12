@@ -110,6 +110,23 @@ def test_fund_26_revisao_de_dependencias_configurada() -> None:
     assert opcoes.get("warn-only") is not True
 
 
+def test_fund_27_codeql_linguagens_e_agenda() -> None:
+    workflow = carregar(RAIZ / ".github" / "workflows" / "codeql.yml")
+    job = workflow["jobs"]["analise"]
+    usos = [p.get("uses", "") for p in job["steps"]]
+    inicio = next(p for p in job["steps"] if "github/codeql-action/init@" in p.get("uses", ""))
+
+    assert "pull_request" in workflow["on"]
+    assert workflow["on"]["schedule"], "falta a análise semanal"
+    assert set(job["strategy"]["matrix"]["linguagem"]) == {
+        "python",
+        "javascript-typescript",
+        "actions",
+    }
+    assert inicio["with"]["languages"] == "${{ matrix.linguagem }}"
+    assert any("github/codeql-action/analyze@" in uso for uso in usos)
+
+
 def test_fund_28_artefatos_ate_14_dias() -> None:
     envios = [(nome, p) for nome, p in passos() if "actions/upload-artifact@" in p.get("uses", "")]
 

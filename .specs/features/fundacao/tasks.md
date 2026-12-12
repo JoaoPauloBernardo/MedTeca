@@ -649,9 +649,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_27_codeql_linguagens_e_agenda` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 21 tests pass (no silent deletions)
+- [x] `test_fund_27_codeql_linguagens_e_agenda` passa (CodeQL 4.39.5, fixado pelo commit; segunda-feira, 6h17 UTC; zizmor sem achados). Se o repositório tiver a configuração padrão do CodeQL ligada no GitHub, ela precisa ser desligada para este workflow valer (ato do usuário)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 21 tests pass (no silent deletions); 31 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
