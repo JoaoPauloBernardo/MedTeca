@@ -90,6 +90,26 @@ def test_fund_25_sem_pull_request_target() -> None:
         assert not nomes & gatilhos_proibidos, arquivo.name
 
 
+def test_fund_26_revisao_de_dependencias_configurada() -> None:
+    workflow = carregar(RAIZ / ".github" / "workflows" / "dependencias.yml")
+    revisoes = [
+        p for p in workflow["jobs"]["dependencias"]["steps"]
+        if "actions/dependency-review-action@" in p.get("uses", "")
+    ]  # fmt: skip
+
+    assert "pull_request" in workflow["on"]
+    assert len(revisoes) == 1
+    opcoes = revisoes[0]["with"]
+    assert opcoes["fail-on-severity"] == "high"
+    # Exatamente a lista da seção 6.E.7: nada a mais entra sem registro.
+    permitidas = {licenca.strip() for licenca in opcoes["allow-licenses"].split(",")}
+    assert permitidas == {
+        "MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "ISC",
+        "0BSD", "PSF-2.0", "Zlib", "CC0-1.0", "OFL-1.1",
+    }  # fmt: skip
+    assert opcoes.get("warn-only") is not True
+
+
 def test_fund_28_artefatos_ate_14_dias() -> None:
     envios = [(nome, p) for nome, p in passos() if "actions/upload-artifact@" in p.get("uses", "")]
 

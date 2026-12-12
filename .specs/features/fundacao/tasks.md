@@ -629,9 +629,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_26_revisao_de_dependencias_configurada` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 20 tests pass (no silent deletions)
+- [x] `test_fund_26_revisao_de_dependencias_configurada` passa (confere a lista exata da seção 6.E.7 e que o modo só de aviso está desligado). As exceções aprovadas entram por nome de pacote (`allow-dependencies-licenses`), com os pacotes do lightningcss de cada plataforma que estão no lockfile. Se o GitHub não ler o `uv.lock`, as dependências do Python ficam de fora (V39)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 20 tests pass (no silent deletions); 30 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
