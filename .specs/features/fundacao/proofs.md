@@ -1,6 +1,6 @@
 # fundacao proofs
 
-**HEAD**: c193e83
+**HEAD**: fce04f4
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 55 pass, 0 fail
@@ -68,21 +68,21 @@
 `Run e2e` - exit 0
 
 ```
- Container medteca-web-1 Waiting 
- Container medteca-api-1 Healthy 
- Container medteca-web-1 Healthy 
+ Container medteca-api-1 Waiting 
  Container medteca-db-1 Healthy 
- Container medteca-db-1 Running 
+ Container medteca-web-1 Healthy 
+ Container medteca-api-1 Healthy 
  Container medteca-api-1 Running 
  Container medteca-web-1 Running 
+ Container medteca-db-1 Running 
  Container medteca-db-1 Waiting 
  Container medteca-db-1 Healthy 
  Container medteca-api-1 Waiting 
  Container medteca-api-1 Healthy 
  Container medteca-web-1 Waiting 
  Container medteca-web-1 Healthy 
- Container medteca-e2e-run-cbe5ee2b966a Creating 
- Container medteca-e2e-run-cbe5ee2b966a Created
+ Container medteca-e2e-run-3a6226b64b17 Creating 
+ Container medteca-e2e-run-3a6226b64b17 Created
 ```
 
 `Run backend` - exit 0
@@ -97,12 +97,12 @@ tests/test_producao.py::test_fund_21_producao_exige_segredo[so-espacos] PASSED [
 tests/test_producao.py::test_fund_21_producao_exige_segredo[curto] PASSED [ 97%]
 tests/test_producao.py::test_fund_21_producao_aceita_segredo_de_50_caracteres PASSED [100%]
 
-======================== 36 passed in 92.21s (0:01:32) =========================
+======================== 36 passed in 94.27s (0:01:34) =========================
  Container medteca-db-1 Running 
  Container medteca-db-1 Waiting 
  Container medteca-db-1 Healthy 
- Container medteca-dev-run-dae28bdb4b7b Creating 
- Container medteca-dev-run-dae28bdb4b7b Created
+ Container medteca-dev-run-e577bf547656 Creating 
+ Container medteca-dev-run-e577bf547656 Created
 ```
 
 `Run isolamento` - exit 0
@@ -112,26 +112,26 @@ ok - FUND-03 e FUND-35: contêiner sem credenciais, chaves SSH ou configuração
  Container medteca-db-1 Running 
  Container medteca-db-1 Waiting 
  Container medteca-db-1 Healthy 
- Container medteca-dev-run-86077f911419 Creating 
- Container medteca-dev-run-86077f911419 Created
+ Container medteca-dev-run-d1642cfe3c8f Creating 
+ Container medteca-dev-run-d1642cfe3c8f Created
 ```
 
 `Run frontend` - exit 0
 
 ```
- ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 erro de rede: sem resposta nenhuma, mostra 'Servidor fora do ar' 21ms
- ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 corpo inesperado: 200 sem situacao ok mostra 'Servidor fora do ar' 16ms
- ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 sem resposta em 5 segundos: mostra 'Servidor fora do ar' 25ms
- ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-13: a mensagem fica numa região role='status', anunciada por leitores de tela 24ms
+ ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 erro de rede: sem resposta nenhuma, mostra 'Servidor fora do ar' 10ms
+ ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 corpo inesperado: 200 sem situacao ok mostra 'Servidor fora do ar' 19ms
+ ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 sem resposta em 5 segundos: mostra 'Servidor fora do ar' 26ms
+ ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-13: a mensagem fica numa região role='status', anunciada por leitores de tela 16ms
 
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  04:43:30
-   Duration  4.71s (environment 73%, import 15%, tests 7%, transform 4%)
+   Start at  04:48:02
+   Duration  4.53s (environment 71%, import 19%, tests 7%, transform 3%)
 
  Container medteca-db-1 Running 
  Container medteca-db-1 Waiting 
  Container medteca-db-1 Healthy 
- Container medteca-dev-run-8d8905bbf3eb Creating 
- Container medteca-dev-run-8d8905bbf3eb Created
+ Container medteca-dev-run-17a5451ed9f3 Creating 
+ Container medteca-dev-run-17a5451ed9f3 Created
 ```

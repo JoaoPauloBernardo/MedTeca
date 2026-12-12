@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 6,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "weak_test::para so as permissoes que usa compare o mapa exato de permissoes por job em vez de barrar apenas escritas",
+      "text": "Para 'só as permissões que usa', compare o mapa exato de permissões por job em vez de barrar apenas escritas.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C24 (ci)"
+      ],
+      "created": "2026-12-12T04:48:50Z",
+      "last_seen": "2026-12-12T04:48:50Z"
+    },
+    {
+      "id": "L-002",
+      "key": "weak_test::um teste de portao de ci tambem afirma que nada o desliga opcoes de checagem em false continue on error e modo so de aviso",
+      "text": "Um teste de portão de CI também afirma que nada o desliga: opções de checagem em false, continue-on-error e modo só de aviso.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C26 (ci)"
+      ],
+      "created": "2026-12-12T04:48:50Z",
+      "last_seen": "2026-12-12T04:48:50Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::na revisao de dependencias declare fail on scopes com development porque o padrao runtime deixa de fora as ferramentas que rodam codigo",
+      "text": "Na revisão de dependências, declare fail-on-scopes com development, porque o padrão runtime deixa de fora as ferramentas que rodam código.",
+      "signal": "ac_gap",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C26 (ci)"
+      ],
+      "created": "2026-12-12T04:48:51Z",
+      "last_seen": "2026-12-12T04:48:51Z"
+    },
+    {
+      "id": "L-004",
+      "key": "weak_test::uma agenda como toda semana se prova pela forma do cron nao pela presenca de um schedule",
+      "text": "Uma agenda como 'toda semana' se prova pela forma do cron, não pela presença de um schedule.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C27 (ci)"
+      ],
+      "created": "2026-12-12T04:48:51Z",
+      "last_seen": "2026-12-12T04:48:51Z"
+    },
+    {
+      "id": "L-005",
+      "key": "ac_gap::imagem fixada por digest dentro de um run de workflow fica fora do dependabot ponha a num dockerfile ou no compose",
+      "text": "Imagem fixada por digest dentro de um run: de workflow fica fora do Dependabot; ponha-a num Dockerfile ou no Compose.",
+      "signal": "ac_gap",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C29 (ci)"
+      ],
+      "created": "2026-12-12T04:48:52Z",
+      "last_seen": "2026-12-12T04:48:52Z"
+    }
+  ]
+}
