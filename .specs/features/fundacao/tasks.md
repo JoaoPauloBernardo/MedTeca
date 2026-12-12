@@ -820,6 +820,7 @@ Proof: run backend | test_fund_25_sem_pull_request_target PASSED
 
 **C26** - A revisão de dependências roda em pull request, com `fail-on-severity: high` e a lista de licenças da seção 6.E.7 (FUND-26, P1 CI AC 5)
 Proof: run backend | test_fund_26_revisao_de_dependencias_configurada PASSED
+Proof: run backend | test_fund_26_excecoes_de_licenca_so_em_ferramentas PASSED
 
 **C27** - O CodeQL roda em pull request e toda semana, para Python, JavaScript/TypeScript e Actions (FUND-27, P1 CI AC 6)
 Proof: run backend | test_fund_27_codeql_linguagens_e_agenda PASSED
@@ -829,6 +830,7 @@ Proof: run backend | test_fund_28_artefatos_ate_14_dias PASSED
 
 **C29** - Dependabot semanal para uv, pnpm, Docker, Docker Compose e ações, agrupado e com espera de 7 dias (FUND-29, P1 Manutenção AC 1)
 Proof: run backend | test_fund_29_dependabot_semanal_agrupado PASSED
+Proof: run backend | test_fund_29_nenhuma_imagem_fixada_nos_workflows PASSED
 
 **C30** - O `SECURITY.md` aponta o relato privado de vulnerabilidades do GitHub (FUND-30, P1 Manutenção AC 2)
 Proof: run backend | test_fund_30_security_md_aponta_relato_privado PASSED

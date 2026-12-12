@@ -15,7 +15,13 @@ def test_fund_29_dependabot_semanal_agrupado() -> None:
     atualizacoes = {a["package-ecosystem"]: a for a in dependabot["updates"]}
 
     # uv, pnpm (ecossistema npm), imagens Docker, Compose e ações (seção 6.E.5).
-    assert atualizacoes.keys() == {"uv", "npm", "docker", "docker-compose", "github-actions"}
+    assert {nome: a["directory"] for nome, a in atualizacoes.items()} == {
+        "uv": "/backend",
+        "npm": "/frontend",
+        "docker": "/docker",
+        "docker-compose": "/",
+        "github-actions": "/",
+    }
     for nome, atualizacao in atualizacoes.items():
         assert atualizacao["schedule"]["interval"] == "weekly", nome
         assert atualizacao["cooldown"]["default-days"] == 7, nome
