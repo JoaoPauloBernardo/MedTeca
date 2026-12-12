@@ -30,7 +30,7 @@
 | C19 | `test_producao.py` `test_fund_19_docs_fora_em_producao` | sim - processo separado com `settings.prod`; a saúde em 200 mostra que a API está de pé |
 | C20 | `test_producao.py` `test_fund_20_check_deploy_sem_avisos` | sim - `--fail-level WARNING` e a lista exata de silenciados |
 | C21 | `test_producao.py` `test_fund_21_producao_exige_segredo[ausente\|vazio\|so-espacos\|curto]`, `test_fund_21_producao_aceita_segredo_de_50_caracteres` | sim - 49 recusa e 50 aceita |
-| C22 | walk - página de checagens do pull request da fase 5 | pendente (walk) - acontece na página real do pull request depois do envio; o `proofs.md` já marca a linha como `pass (Walked)` |
+| C22 | walk - página de checagens do pull request da fase 5 | sim - walk feito em 2026-12-12 na página de checagens do pull request #12: as 10 checagens verdes, depois de o usuário ligar o grafo de dependências (registrado no Handoff do `tasks.md`) |
 | C23 | `test_workflows.py` `test_fund_23_acoes_fixadas_por_sha` | sim - exemplo próprio: ação por tag (`@v7`) e SHA sem a versão em comentário fazem o teste falhar |
 | C24 | `test_workflows.py` `test_fund_24_permissoes_minimas` | não - prova "nenhuma escrita além de `security-events`", não "cada job só as permissões que usa": `security-events: write` num job do `ci.yml` e leituras a mais (`actions`, `pull-requests`, `packages`) passam |
 | C25 | `test_workflows.py` `test_fund_25_checkout_sem_credenciais`, `test_fund_25_sem_pull_request_target` | sim - exemplo próprio: `persist-credentials: true`, checkout sem `with` e `pull_request_target` fazem os testes falharem |
