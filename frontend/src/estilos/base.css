@@ -1,0 +1,136 @@
+/*
+ * Estilos base do MedTeca: fontes, papel e tinta, anel de foco, papéis
+ * tipográficos e movimento reduzido. Os valores vêm de tokens.css.
+ */
+
+/*
+ * Fontes servidas pelo próprio app, dos pacotes Fontsource fixados no
+ * lockfile (SD-09). Só o subconjunto latino, que cobre o português. Com
+ * font-display: swap, o texto aparece na fonte de reserva enquanto a fonte
+ * carrega, ou se ela não carregar (SD-10). A Literata vem com os eixos de
+ * peso e de tamanho óptico.
+ */
+@font-face {
+  font-family: "Literata Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("@fontsource-variable/literata/files/literata-latin-standard-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font: var(--tipo-interface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fonte-leitura);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* Anel do teclado: contínuo, 2 px, na cor Foco (SD-41). */
+:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* Papéis tipográficos (seção 3 de docs/design-e-ux.md). */
+.t-figura {
+  font: var(--tipo-figura);
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-titulo {
+  font: var(--tipo-titulo);
+  letter-spacing: -0.015em;
+}
+
+.t-secao {
+  font: var(--tipo-secao);
+}
+
+/* Até 68 caracteres por linha (SD-08). */
+.t-leitura {
+  font: var(--tipo-leitura);
+  max-width: 34em;
+}
+
+.t-interface {
+  font: var(--tipo-interface);
+}
+
+.t-interface strong {
+  font-weight: 600;
+}
+
+.t-apoio {
+  font: var(--tipo-apoio);
+  color: var(--cor-tinta-secundaria);
+}
+
+.t-nota {
+  font: var(--tipo-nota);
+  color: var(--cor-tinta-secundaria);
+}
+
+/*
+ * Com "reduzir movimento" ligado no aparelho, nenhuma transição ou animação
+ * roda (SD-15), inclusive o encolher do botão pressionado.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

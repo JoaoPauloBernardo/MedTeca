@@ -174,10 +174,10 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-02`, `SD-03`, `SD-04: claro sobre aparelho escuro`, `SD-04: escuro sobre aparelho claro`, `SD-09` e `SD-10` passam em `frontend/e2e/estilos-base.spec.ts`, nos três perfis
-- [ ] Os testes da fundação (FUND-01, FUND-14 a FUND-16) continuam passando
-- [ ] Gate check passes: o comando do portão e2e
-- [ ] Test count: nenhum teste de ponta a ponta some (no silent deletions)
+- [x] Testes `SD-02`, `SD-03`, `SD-04: claro sobre aparelho escuro`, `SD-04: escuro sobre aparelho claro`, `SD-09` e `SD-10` passam em `frontend/e2e/estilos-base.spec.ts`, nos três perfis
+- [x] Os testes da fundação (FUND-01, FUND-14 a FUND-16) continuam passando
+- [x] Gate check passes: o comando do portão e2e (Vitest 46; Playwright 30). Conferido também o build: o Lightning CSS troca o `light-dark()` por variáveis próprias e acompanha o `prefers-color-scheme` e o `data-aparencia`; a saída leva só os arquivos latinos das duas fontes
+- [x] Test count: nenhum teste de ponta a ponta some (no silent deletions): 12 para 30
 
 **Tests**: e2e
 **Gate**: e2e
