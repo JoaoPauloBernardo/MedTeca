@@ -710,9 +710,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_31_modelo_com_7_itens` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 24 tests pass (no silent deletions)
+- [x] `test_fund_31_modelo_com_7_itens` passa (confere os 7 títulos, na ordem da seção 6.C.6)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 24 tests pass (no silent deletions); 34 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
