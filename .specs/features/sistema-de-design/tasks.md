@@ -112,10 +112,10 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] `pnpm install --frozen-lockfile` passa no contêiner, sem liberar script de instalação (`allowBuilds` continua vazio)
-- [ ] As versões instaladas são as que a espera de 7 dias aceitou (em 2026-12-12: React Aria Components 1.23.0; Fontsource 5.3.0, porque a 5.3.1 tem menos de 7 dias)
-- [ ] Toda dependência nova, direta e indireta, tem licença da lista da seção 6.E.7 (React Aria e `@internationalized/*` Apache-2.0, fontes OFL-1.1); a lista conferida vai no pull request
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] `pnpm install --frozen-lockfile` passa no contêiner, sem liberar script de instalação (`allowBuilds` continua vazio; nenhum pacote novo tem preinstall, install ou postinstall)
+- [x] As versões instaladas são as que a espera de 7 dias aceitou (em 2026-12-12: React Aria Components 1.23.0; Fontsource 5.3.0, porque a 5.3.1 tem menos de 7 dias)
+- [x] Toda dependência nova, direta e indireta, tem licença da lista da seção 6.E.7 (React Aria e `@internationalized/*` Apache-2.0, fontes OFL-1.1); a lista conferida vai no pull request. Conferido: 14 pacotes novos. OFL-1.1: `@fontsource-variable/figtree` 5.3.0, `@fontsource-variable/literata` 5.3.0. Apache-2.0: `react-aria-components` 1.23.0, `react-aria` 3.54.0, `react-stately` 3.52.0, `@react-types/shared` 3.37.1, `@internationalized/date` 3.12.4, `@internationalized/number` 3.6.10, `@internationalized/string` 3.2.10, `@swc/helpers` 0.5.24. MIT: `aria-hidden` 1.2.6, `client-only` 0.0.1, `clsx` 2.1.1, `use-sync-external-store` 1.7.0. O `tslib` (0BSD) já estava no lockfile
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
 
 **Tests**: none - dependências, sem camada de teste na matriz
 **Gate**: frontend
