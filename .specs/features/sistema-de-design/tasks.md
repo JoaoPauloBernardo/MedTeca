@@ -256,11 +256,11 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Teste `SD-45: título com nome acessível MedTeca` passa no Vitest
-- [ ] Testes `SD-45: cores do nome escrito`, `SD-46` e `SD-48: escuro: FUND-01`, `SD-48: escuro: FUND-14`, `SD-48: escuro: FUND-15` e `SD-48: escuro: FUND-16` passam nos três perfis
-- [ ] O nome escrito fica como em `.specs/features/sistema-de-design/captures/nome-escrito-claro.png` e `nome-escrito-escuro.png`, conferido no navegador
-- [ ] Gate check passes: o comando do portão e2e
-- [ ] Test count: nenhum teste some (no silent deletions)
+- [x] Teste `SD-45: título com nome acessível MedTeca` passa no Vitest
+- [x] Testes `SD-45: cores do nome escrito`, `SD-46` e `SD-48: escuro: FUND-01`, `SD-48: escuro: FUND-14`, `SD-48: escuro: FUND-15` e `SD-48: escuro: FUND-16` passam nos três perfis (os testes da fundação viraram funções, chamadas com o título original e de novo com o aparelho no escuro; nenhuma asserção mudou)
+- [x] O nome escrito fica como em `.specs/features/sistema-de-design/captures/nome-escrito-claro.png` e `nome-escrito-escuro.png`, conferido no navegador (mesmo tamanho, `clamp(2.6rem, 2rem + 2.4vw, 3.8rem)` da referência, e mesmas cores)
+- [x] Gate check passes: o comando do portão e2e (Vitest 50; Playwright 63)
+- [x] Test count: nenhum teste some (no silent deletions): Vitest 49 para 50, Playwright 39 para 63
 
 **Tests**: e2e
 **Gate**: e2e
