@@ -1,9 +1,9 @@
 # fundacao proofs
 
-**HEAD**: c4cfcf2
+**HEAD**: c193e83
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
-**Result**: 53 pass, 0 fail
+**Result**: 55 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -52,9 +52,11 @@
 | C25 | `run backend / test_fund_25_checkout_sem_credenciais PASSED` | pass |
 | C25 | `run backend / test_fund_25_sem_pull_request_target PASSED` | pass |
 | C26 | `run backend / test_fund_26_revisao_de_dependencias_configurada PASSED` | pass |
+| C26 | `run backend / test_fund_26_excecoes_de_licenca_so_em_ferramentas PASSED` | pass |
 | C27 | `run backend / test_fund_27_codeql_linguagens_e_agenda PASSED` | pass |
 | C28 | `run backend / test_fund_28_artefatos_ate_14_dias PASSED` | pass |
 | C29 | `run backend / test_fund_29_dependabot_semanal_agrupado PASSED` | pass |
+| C29 | `run backend / test_fund_29_nenhuma_imagem_fixada_nos_workflows PASSED` | pass |
 | C30 | `run backend / test_fund_30_security_md_aponta_relato_privado PASSED` | pass |
 | C31 | `run backend / test_fund_31_modelo_com_7_itens PASSED` | pass |
 | C32 | `walk - o usuário abre o projeto no VS Code com "Reopen in Container", e o autocompletar sugere django.db.conne` | pass (Walked) |
@@ -66,10 +68,10 @@
 `Run e2e` - exit 0
 
 ```
- Container medteca-db-1 Waiting 
- Container medteca-db-1 Healthy 
+ Container medteca-web-1 Waiting 
  Container medteca-api-1 Healthy 
  Container medteca-web-1 Healthy 
+ Container medteca-db-1 Healthy 
  Container medteca-db-1 Running 
  Container medteca-api-1 Running 
  Container medteca-web-1 Running 
@@ -79,28 +81,28 @@
  Container medteca-api-1 Healthy 
  Container medteca-web-1 Waiting 
  Container medteca-web-1 Healthy 
- Container medteca-e2e-run-2782ea611327 Creating 
- Container medteca-e2e-run-2782ea611327 Created
+ Container medteca-e2e-run-cbe5ee2b966a Creating 
+ Container medteca-e2e-run-cbe5ee2b966a Created
 ```
 
 `Run backend` - exit 0
 
 ```
-tests/repositorio/test_workflows.py::test_fund_28_artefatos_ate_14_dias PASSED [ 79%]
-tests/test_producao.py::test_fund_19_docs_fora_em_producao PASSED        [ 82%]
-tests/test_producao.py::test_fund_20_check_deploy_sem_avisos PASSED      [ 85%]
+tests/repositorio/test_workflows.py::test_fund_28_artefatos_ate_14_dias PASSED [ 80%]
+tests/test_producao.py::test_fund_19_docs_fora_em_producao PASSED        [ 83%]
+tests/test_producao.py::test_fund_20_check_deploy_sem_avisos PASSED      [ 86%]
 tests/test_producao.py::test_fund_21_producao_exige_segredo[ausente] PASSED [ 88%]
 tests/test_producao.py::test_fund_21_producao_exige_segredo[vazio] PASSED [ 91%]
 tests/test_producao.py::test_fund_21_producao_exige_segredo[so-espacos] PASSED [ 94%]
 tests/test_producao.py::test_fund_21_producao_exige_segredo[curto] PASSED [ 97%]
 tests/test_producao.py::test_fund_21_producao_aceita_segredo_de_50_caracteres PASSED [100%]
 
-======================== 34 passed in 117.87s (0:01:57) ========================
+======================== 36 passed in 92.21s (0:01:32) =========================
  Container medteca-db-1 Running 
  Container medteca-db-1 Waiting 
  Container medteca-db-1 Healthy 
- Container medteca-dev-run-6ab9ba888d9b Creating 
- Container medteca-dev-run-6ab9ba888d9b Created
+ Container medteca-dev-run-dae28bdb4b7b Creating 
+ Container medteca-dev-run-dae28bdb4b7b Created
 ```
 
 `Run isolamento` - exit 0
@@ -110,26 +112,26 @@ ok - FUND-03 e FUND-35: contêiner sem credenciais, chaves SSH ou configuração
  Container medteca-db-1 Running 
  Container medteca-db-1 Waiting 
  Container medteca-db-1 Healthy 
- Container medteca-dev-run-faa1e0eb27b4 Creating 
- Container medteca-dev-run-faa1e0eb27b4 Created
+ Container medteca-dev-run-86077f911419 Creating 
+ Container medteca-dev-run-86077f911419 Created
 ```
 
 `Run frontend` - exit 0
 
 ```
- ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 erro de rede: sem resposta nenhuma, mostra 'Servidor fora do ar' 23ms
- ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 corpo inesperado: 200 sem situacao ok mostra 'Servidor fora do ar' 18ms
+ ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 erro de rede: sem resposta nenhuma, mostra 'Servidor fora do ar' 21ms
+ ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 corpo inesperado: 200 sem situacao ok mostra 'Servidor fora do ar' 16ms
  ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-12 sem resposta em 5 segundos: mostra 'Servidor fora do ar' 25ms
- ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-13: a mensagem fica numa região role='status', anunciada por leitores de tela 17ms
+ ✓ src/SituacaoDoServidor.test.tsx > SituacaoDoServidor > FUND-13: a mensagem fica numa região role='status', anunciada por leitores de tela 24ms
 
  Test Files  2 passed (2)
       Tests  9 passed (9)
-   Start at  04:21:46
-   Duration  5.48s (environment 65%, import 21%, tests 7%, transform 6%)
+   Start at  04:43:30
+   Duration  4.71s (environment 73%, import 15%, tests 7%, transform 4%)
 
  Container medteca-db-1 Running 
  Container medteca-db-1 Waiting 
  Container medteca-db-1 Healthy 
- Container medteca-dev-run-c8c340626923 Creating 
- Container medteca-dev-run-c8c340626923 Created
+ Container medteca-dev-run-8d8905bbf3eb Creating 
+ Container medteca-dev-run-8d8905bbf3eb Created
 ```
