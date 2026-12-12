@@ -23,3 +23,9 @@ pnpm exec tsc --noEmit -p tsconfig.node.json
 
 echo "== contrato da API (OpenAPI e tipos gerados)"
 python3 ../scripts/conferir_contrato.py
+
+echo "== componentes (Vitest e Testing Library)"
+pnpm exec vitest run
+
+echo "== build do Vite (saída em /tmp, fora do repositório)"
+pnpm exec vite build --outDir /tmp/medteca-dist --emptyOutDir

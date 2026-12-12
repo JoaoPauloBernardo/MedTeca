@@ -31,10 +31,14 @@ montagens_permitidas="/
 /etc/resolv.conf
 /usr/sbin/docker-init"
 
-while read -r _ alvo _; do
+while read -r _ alvo tipo _; do
   case "$alvo" in
     /proc | /proc/* | /dev | /dev/* | /sys | /sys/*) continue ;;
   esac
+  # O VS Code (extensão Dev Containers) monta o volume "vscode" em /vscode,
+  # com o servidor e as extensões dele. Só vale se for volume do Docker: uma
+  # pasta do Windows chega ao contêiner com o tipo 9p e continua sendo achado.
+  if [ "$alvo" = "/vscode" ] && [ "$tipo" != "9p" ]; then continue; fi
   if ! printf '%s\n' "$montagens_permitidas" | grep -qxF "$alvo"; then
     achou "montagem fora da lista: $alvo"
   fi

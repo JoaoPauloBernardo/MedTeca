@@ -216,7 +216,7 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] O pull request traz o passo a passo das configurações do VS Code do usuário que impedem copiar o `.gitconfig` e repassar credenciais (`dev.containers.copyGitConfig` e `dev.containers.gitCredentialHelperConfigLocation`, conferidas na documentação na hora). Pendente: a documentação oficial não traz essas opções, e a extensão Dev Containers ainda não está instalada no computador do usuário para conferir o manifesto dela. Até lá, o pull request da fase 1 diz para não usar "Reopen in Container". `git.terminalAuthentication` e `git.useIntegratedAskPass` foram conferidas no manifesto do VS Code do usuário e desligadas no `devcontainer.json`; o `postAttachCommand` roda o script de isolamento a cada conexão
+- [x] O pull request traz o passo a passo das configurações do VS Code do usuário que impedem copiar o `.gitconfig` e repassar credenciais (`dev.containers.copyGitConfig` e `dev.containers.gitCredentialHelperConfigLocation`, conferidas na documentação na hora). Conferido em 2026-12-04 no manifesto da extensão Dev Containers 0.486.0 (a documentação oficial não traz essas opções): `dev.containers.copyGitConfig` (padrão ligado), `dev.containers.gitCredentialHelperConfigLocation` (padrão "global"; valores system, global, none) e `dev.containers.dockerCredentialHelper` (padrão ligado), todas de escopo da máquina. O usuário as desligou nas configurações dele, com `extensions.autoUpdate: "off"`; não há opção para o agente SSH, cujo serviço está parado no Windows. Ao conectar, o script de isolamento só acusou o volume `vscode` em `/vscode`, criado pela extensão; ele passou a ser aceito só quando é volume do Docker. `git.terminalAuthentication` e `git.useIntegratedAskPass` foram conferidas no manifesto do VS Code do usuário e desligadas no `devcontainer.json`; o `postAttachCommand` roda o script de isolamento a cada conexão
 - [x] O walk completo fica para o fim da fase 4, quando houver dependências e testes
 
 **Tests**: none - configuração do editor; prova por walk (FUND-32 a FUND-34)
@@ -355,7 +355,7 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 **Done when**:
 
 - [x] Licenças de cada dependência direta conferidas contra a seção 6.E.7 e citadas no pull request (todas MIT ou Apache-2.0, menos `@axe-core/playwright`, MPL-2.0, aceita com o motivo escrito no `pnpm-workspace.yaml`). Desvios de versão, por compatibilidade: TypeScript 5.9 (o typescript-eslint aceita até a 6.0 e o openapi-typescript só a 5.x). ESLint 10, embora o eslint-plugin-jsx-a11y declare suporte só até o 9: o 9 está sem suporte ("This version is no longer supported"), e um teste com uma imagem sem `alt` e um hook dentro de `if` mostrou as duas regras funcionando no 10; a liberação desse par fica no `pnpm-workspace.yaml`. `@testing-library/jest-dom` e `user-event` ficam de fora até algum teste precisar
-- [ ] A versão do `@playwright/test` é a mesma da imagem do Playwright usada no T24. Pendente até o T24: o pacote está fixado em 1.65.1 exato, e a tag `mcr.microsoft.com/playwright:v1.65.1` existe (conferida pela revisão independente da fase 3); o T24 fixa o digest e confere `playwright --version`
+- [x] A versão do `@playwright/test` é a mesma da imagem do Playwright usada no T24. Conferido no T24: o pacote está fixado em 1.65.1 exato, e `playwright --version` dentro da imagem `v1.65.1-noble` (fixada por digest) mostra 1.65.1
 
 **Tests**: none - configuração; a política é provada no T23
 **Gate**: ambiente
@@ -487,9 +487,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] Testes `FUND-10`, `FUND-11`, `FUND-12` (status 503, corpo inesperado e 5 s sem resposta) e `FUND-13` passam
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: 6 tests pass (no silent deletions)
+- [x] Testes `FUND-10`, `FUND-11`, `FUND-12` (status 503, corpo inesperado e 5 s sem resposta) e `FUND-13` passam (o limite de 5 s é feito com `AbortController` e `setTimeout`, para o teste adiantar o relógio: aos 4.999 ms a mensagem ainda é "Verificando", e aos 5.000 vira "fora do ar")
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh` (o Vitest entra no portão)
+- [x] Test count: 6 tests pass (no silent deletions); cinco execuções seguidas sem falha, depois de corrigir o teste do FUND-13, que dependia de a resposta falsa chegar depois da leitura da mensagem inicial
 
 **Tests**: unit
 **Gate**: frontend
@@ -507,9 +507,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] Teste `FUND-01: a página mostra o título MedTeca` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: 7 tests pass (no silent deletions)
+- [x] Teste `FUND-01: a página mostra o título MedTeca` passa (e confere que a situação do servidor aparece na página)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh` (o build do Vite entra no portão; `dist`, `playwright-report` e `test-results` ficam fora do Prettier)
+- [x] Test count: 7 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: frontend
@@ -527,10 +527,10 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_02_so_porta_5173_em_localhost` passa
-- [ ] `docker compose up` e "Servidor no ar" em `http://localhost:5173`, aberto no navegador do app
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 9 tests pass (no silent deletions)
+- [x] `test_fund_02_so_porta_5173_em_localhost` passa (lendo o `compose.yaml` com o `ruamel.yaml`, que substituiu o PyYAML)
+- [x] `docker compose up` e "Servidor no ar" em `http://localhost:5173`, aberto no navegador do app (pilha de pé em 21 s; a página com `lang="pt-BR"` e todos os recursos na própria origem; `/api/saude` responde 200 pela porta 5173)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 9 tests pass (no silent deletions). Na prática, 10 funções de teste e 15 execuções no backend
 
 **Tests**: unit
 **Gate**: backend
@@ -548,9 +548,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_04_uv_lockfile_divergente_falha`, `test_fund_04_pnpm_lockfile_divergente_falha`, `test_fund_05_uv_espera_7_dias`, `test_fund_05_pnpm_espera_7_dias` e `test_fund_06_pnpm_bloqueia_scripts` passam
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 14 tests pass (no silent deletions)
+- [x] `test_fund_04_uv_lockfile_divergente_falha`, `test_fund_04_pnpm_lockfile_divergente_falha`, `test_fund_05_uv_espera_7_dias`, `test_fund_05_pnpm_espera_7_dias` e `test_fund_06_pnpm_bloqueia_scripts` passam, mais `test_fund_04_comandos_usam_o_lockfile` e `test_fund_04_dependencias_diretas_do_registro`, acrescentados pela revisão da fase 3
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 14 tests pass (no silent deletions). Na prática, 17 funções de teste e 22 execuções no backend ao fim do T23; 18 e 23 depois da revisão da fase 4, que acrescentou o teste de comportamento do FUND-06
 
 **Tests**: unit
 **Gate**: backend
@@ -568,7 +568,7 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `docker compose --profile e2e run --rm e2e npx --no-install playwright --version` mostra a mesma versão do `@playwright/test`
+- [x] `docker compose --profile e2e run --rm e2e npx --no-install playwright --version` mostra a mesma versão do `@playwright/test` (1.65.1; a imagem `v1.65.1-noble`, de 2026-11-13, roda como `pwuser`, sem capacidades do Linux; perfis "Desktop Chrome", "iPhone 17" e "iPad (gen 11)")
 
 **Tests**: none - configuração; provada no T25
 **Gate**: ambiente
@@ -578,7 +578,7 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 ### T25: Testes de ponta a ponta
 
-**What**: `pagina-inicial.spec.ts` com FUND-01 ("Servidor no ar" vindo da API real), FUND-14 (`html[lang="pt-BR"]`), FUND-15 (todas as requisições na mesma origem da página) e FUND-16 (axe-core sem violação séria ou crítica), nos três projetos.
+**What**: `pagina-inicial.spec.ts` com FUND-01 ("Servidor no ar" vindo da API real), FUND-14 (`html[lang="pt-BR"]`), FUND-15 (todas as requisições na mesma origem da página) e FUND-16 (axe-core sem violação séria ou crítica; ampliado depois para qualquer violação da WCAG A e AA, por decisão do usuário), nos três projetos.
 **Where**: `frontend/e2e/pagina-inicial.spec.ts`
 **Depends on**: T24
 **Reuses**: `frontend/playwright.config.ts`
@@ -586,9 +586,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] Run e2e passa nos três projetos (12 testes)
-- [ ] Walk do usuário no VS Code (FUND-32 a FUND-34), anotado no Handoff
-- [ ] A V43 fecha: os tempos medidos nas fases 1 a 4, levados ao usuário no pull request
+- [x] Run e2e passa nos três projetos (12 testes, em 31 s)
+- [x] Walk do usuário no VS Code (FUND-32 a FUND-34), anotado no Handoff. Feito pelo usuário: "ja testei e ta tudo certo" (2026-12-12), depois de "está tudo perfeito!"
+- [x] A V43 fecha: os tempos medidos nas fases 1 a 4, levados ao usuário no pull request. Com a pasta em `C:\MedTeca`: build da imagem 55 s do zero e 5 s com cache; subida da pilha inteira 21 s; `portoes-backend.sh` 66 s (22 testes); `portoes-frontend.sh` 38 s; testes de ponta a ponta 31 s. Nada aqui pede mover a pasta para o WSL 2; a decisão continua do usuário (seção 6.J.1)
 
 **Tests**: e2e
 **Gate**: e2e
@@ -737,6 +737,8 @@ Proof: run isolamento | ok FUND-35
 **C4** - Lockfile divergente faz a instalação falhar sem reescrever o lockfile, no uv e no pnpm (FUND-04, P1 Ambiente AC 4)
 Proof: run backend | test_fund_04_uv_lockfile_divergente_falha PASSED
 Proof: run backend | test_fund_04_pnpm_lockfile_divergente_falha PASSED
+Proof: run backend | test_fund_04_comandos_usam_o_lockfile PASSED
+Proof: run backend | test_fund_04_dependencias_diretas_do_registro PASSED
 
 **C5** - uv com `exclude-newer = "7 days"` e pnpm com `minimumReleaseAge: 10080` (FUND-05, P1 Ambiente AC 5)
 Proof: run backend | test_fund_05_uv_espera_7_dias PASSED
@@ -744,6 +746,7 @@ Proof: run backend | test_fund_05_pnpm_espera_7_dias PASSED
 
 **C6** - pnpm com `strictDepBuilds: true` e só as liberações registradas em `allowBuilds` (FUND-06, P1 Ambiente AC 6)
 Proof: run backend | test_fund_06_pnpm_bloqueia_scripts PASSED
+Proof: run backend | test_fund_06_script_de_instalacao_nao_roda PASSED
 
 **C7** - `GET /api/saude` com o banco de pé responde 200 e `{"situacao": "ok"}` (FUND-07, P1 API AC 1)
 Proof: run backend | test_fund_07_saude_responde_ok PASSED
@@ -765,6 +768,8 @@ Proof: run frontend | ✓ FUND-11
 Proof: run frontend | ✓ FUND-12 status 503
 Proof: run frontend | ✓ FUND-12 corpo inesperado
 Proof: run frontend | ✓ FUND-12 sem resposta em 5 segundos
+Proof: run frontend | ✓ FUND-12 status 206
+Proof: run frontend | ✓ FUND-12 erro de rede
 
 **C13** - A mensagem fica numa região `role="status"` (FUND-13, P1 Página AC 4)
 Proof: run frontend | ✓ FUND-13
@@ -775,7 +780,7 @@ Proof: run e2e | ✓ [chromium] FUND-14
 **C15** - Toda requisição da página vai à origem da própria página, inclusive `/api/saude` (FUND-15, P1 Página AC 6)
 Proof: run e2e | ✓ [chromium] FUND-15
 
-**C16** - axe-core sem violação séria ou crítica no Chromium, no iPhone e no iPad (FUND-16, P1 Página AC 7)
+**C16** - axe-core sem nenhuma violação da WCAG A e AA (de qualquer gravidade, com a regra de tamanho de alvo da WCAG 2.2 rodando) e sem violação séria ou crítica das boas práticas, no Chromium, no iPhone e no iPad (FUND-16, P1 Página AC 7)
 Proof: run e2e | ✓ [chromium] FUND-16
 Proof: run e2e | ✓ [webkit-iphone] FUND-16
 Proof: run e2e | ✓ [webkit-ipad] FUND-16
@@ -846,9 +851,9 @@ Proof: walk - no terminal do VS Code dentro do contêiner, `scripts/conferir-iso
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** "Pode apagar" (2026-11-26): apagar os sockets velhos do Docker Desktop. Eles não se apagaram (erro 1920); as pastas `run` e `docker-secrets-engine` foram renomeadas, e o Docker passou a ser aberto só pelo usuário. "Aceito, com versão fixa" (2026-11-26): extensões do VS Code do Marketplace, com versão fixa, espera de 7 dias e atualização automática desligada pelo usuário; fixadas no `devcontainer.json` (ms-python.python 2026.10.0, ms-python.vscode-pylance 2026.4.1, ms-python.debugpy 2026.6.0, ms-python.vscode-python-envs 1.44.0, charliermarsh.ruff 2026.96.0, dbaeumer.vscode-eslint 3.0.34, esbenp.prettier-vscode 12.4.0, vitest.explorer 1.52.2). A sintaxe `id@versão` é conferida no walk da fase 4. "Aceito nas ferramentas" (2026-11-27): licenças BlueOak-1.0.0, CC-BY-4.0 e Python-2.0 só em ferramentas de desenvolvimento do frontend, registradas no `pnpm-workspace.yaml`.
-**Dispatched:** revisão independente da fase 1 (sessão sem o contexto do autor, com revisão de segurança), sobre `06b1347` - returned: 3 achados importantes e 7 menores; tratados de `8ebc56c` a este commit, e o das extensões do VS Code (fonte fora da seção 6.E.1) levado ao usuário. Revisão independente da fase 2, sobre `9258924` - returned: nada importante, 7 achados menores; 1, 2 e 5 corrigidos (`4f0650a`, `0135f03`, `79f89a0`), 3, 4, 6 e 7 registrados como cuidados para Contas e Publicação no `design.md`. Revisão independente da fase 3, sobre `0b635ec` - returned: 3 achados importantes e 5 menores; o 2 a 8 corrigidos de `f22f651` a `67dea2f` e nas caixas do T13 e do T18; o 1 (licenças BlueOak-1.0.0, CC-BY-4.0 e Python-2.0 em ferramentas de desenvolvimento) levado ao usuário, e o lightningcss (MPL-2.0) registrado com motivo; o CSRF_TRUSTED_ORIGINS do desenvolvimento entra nos cuidados para Contas.
-**Walked:** none
+**Settled mid-build:** "Pode apagar" (2026-11-26): apagar os sockets velhos do Docker Desktop. Eles não se apagaram (erro 1920); as pastas `run` e `docker-secrets-engine` foram renomeadas, e o Docker passou a ser aberto só pelo usuário. "Aceito, com versão fixa" (2026-11-26): extensões do VS Code do Marketplace, com versão fixa, espera de 7 dias e atualização automática desligada pelo usuário; fixadas no `devcontainer.json` (ms-python.python 2026.10.0, ms-python.vscode-pylance 2026.4.1, ms-python.debugpy 2026.6.0, ms-python.vscode-python-envs 1.44.0, charliermarsh.ruff 2026.96.0, dbaeumer.vscode-eslint 3.0.34, esbenp.prettier-vscode 12.4.0, vitest.explorer 1.52.2). A sintaxe `id@versão` é conferida no walk da fase 4. "Aceito nas ferramentas" (2026-11-27): licenças BlueOak-1.0.0, CC-BY-4.0 e Python-2.0 só em ferramentas de desenvolvimento do frontend, registradas no `pnpm-workspace.yaml`. "Barrar qualquer WCAG A/AA" (2026-11-27): o FUND-16 passa a barrar qualquer violação das regras WCAG A e AA do axe-core, de qualquer gravidade, e só as sérias e críticas nas boas práticas.
+**Dispatched:** revisão independente da fase 1 (sessão sem o contexto do autor, com revisão de segurança), sobre `06b1347` - returned: 3 achados importantes e 7 menores; tratados de `8ebc56c` a este commit, e o das extensões do VS Code (fonte fora da seção 6.E.1) levado ao usuário. Revisão independente da fase 2, sobre `9258924` - returned: nada importante, 7 achados menores; 1, 2 e 5 corrigidos (`4f0650a`, `0135f03`, `79f89a0`), 3, 4, 6 e 7 registrados como cuidados para Contas e Publicação no `design.md`. Revisão independente da fase 3, sobre `0b635ec` - returned: 3 achados importantes e 5 menores; o 2 a 8 corrigidos de `f22f651` a `67dea2f` e nas caixas do T13 e do T18; o 1 (licenças BlueOak-1.0.0, CC-BY-4.0 e Python-2.0 em ferramentas de desenvolvimento) levado ao usuário, e o lightningcss (MPL-2.0) registrado com motivo; o CSRF_TRUSTED_ORIGINS do desenvolvimento entra nos cuidados para Contas. Revisão independente da fase 4, sobre `5ecda7d` - returned: 4 achados importantes e 6 menores; corrigidos de `7ae7e42` a este commit; o 2 em parte (a regra de tamanho de alvo da WCAG 2.2 passou a rodar; o corte do FUND-16 em violações sérias e críticas levado ao usuário) e o 4 com o build em /tmp e um cuidado para o T26.
+**Walked:** FUND-01 visto no navegador do app no T22 (`docker compose up`, `http://localhost:5173`, "MedTeca" e "Servidor no ar"). FUND-32 a FUND-34 feitos pelo usuário no VS Code 1.146 com a extensão Dev Containers 0.486.0, depois de desligar `dev.containers.copyGitConfig`, `dev.containers.gitCredentialHelperConfigLocation` e `dev.containers.dockerCredentialHelper`: "Reopen in Container" abriu o editor no contêiner; o script de isolamento, depois de aceitar o volume `/vscode`, deu `ok`; autocompletar de Python e TypeScript, testes e depuração pelo painel de testes funcionaram ("ja testei e ta tudo certo", 2026-12-12). O FUND-22 fica para o pull request da fase 5.
 
 ---
 
