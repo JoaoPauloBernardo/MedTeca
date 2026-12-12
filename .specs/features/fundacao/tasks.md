@@ -690,9 +690,9 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_30_security_md_aponta_relato_privado` passa
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 23 tests pass (no silent deletions)
+- [x] `test_fund_30_security_md_aponta_relato_privado` passa. Ligar o relato privado de vulnerabilidades nas configurações do repositório é ato do usuário
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 23 tests pass (no silent deletions); 33 execuções no backend
 
 **Tests**: unit
 **Gate**: backend

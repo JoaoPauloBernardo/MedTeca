@@ -22,3 +22,11 @@ def test_fund_29_dependabot_semanal_agrupado() -> None:
         # Um grupo que pega tudo: um pull request por ecossistema.
         grupos = atualizacao["groups"].values()
         assert any(grupo["patterns"] == ["*"] for grupo in grupos), nome
+
+
+def test_fund_30_security_md_aponta_relato_privado() -> None:
+    texto = (RAIZ / "SECURITY.md").read_text(encoding="utf-8")
+
+    # O link do relato privado de vulnerabilidades do GitHub (RNF-86).
+    assert "https://github.com/JoaoPauloBernardo/MedTeca/security/advisories/new" in texto
+    assert "Não abra uma issue pública" in texto
