@@ -215,10 +215,10 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-06: papéis tipográficos aplicados`, `SD-07` e `SD-08` passam em `frontend/e2e/demonstracao-tipografia.spec.ts`
-- [ ] A seção Tipografia fica como em `.specs/features/sistema-de-design/captures/tipografia-390-claro.png`, `tipografia-390-escuro.png`, `tipografia-1280-claro.png` e `tipografia-1280-escuro.png`, conferido no navegador
-- [ ] Gate check passes: o comando do portão e2e
-- [ ] Test count: nenhum teste de ponta a ponta some (no silent deletions)
+- [x] Testes `SD-06: papéis tipográficos aplicados`, `SD-07` e `SD-08` passam em `frontend/e2e/demonstracao-tipografia.spec.ts` (o SD-07 põe a raiz em 200%, como a letra do aparelho em dobro)
+- [x] A seção Tipografia fica como em `.specs/features/sistema-de-design/captures/tipografia-390-claro.png`, `tipografia-390-escuro.png`, `tipografia-1280-claro.png` e `tipografia-1280-escuro.png`, conferido no navegador. Duas diferenças vêm do documento, que vence a página de referência: a nota usa Figtree 500 (a referência usa 400), e a leitura quebra antes de "de" em 1280 px, porque a linha da referência tinha 71 caracteres e o SD-08 limita a 68. O `base.css` ganhou a entrelinha 1,55 do texto corrido e o `text-wrap` da referência, para as quebras baterem
+- [x] Gate check passes: o comando do portão e2e (Vitest 48; Playwright 39)
+- [x] Test count: nenhum teste de ponta a ponta some (no silent deletions): 30 para 39
 
 **Tests**: e2e
 **Gate**: e2e

@@ -1,0 +1,102 @@
+/* Página de demonstração: a moldura das seções, como nas páginas de docs/design/. */
+
+.envoltorio {
+  --margem: 40px;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--margem);
+  padding-block: var(--espaco-xl);
+}
+
+@media (max-width: 60rem) {
+  .envoltorio {
+    --margem: var(--espaco-lg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .envoltorio {
+    --margem: var(--espaco-md);
+  }
+}
+
+.titulo {
+  font: var(--tipo-figura);
+  font-size: clamp(2rem, 1.55rem + 1.9vw, 2.9rem);
+  letter-spacing: -0.015em;
+  padding-block-end: var(--espaco-xl);
+}
+
+.faixa {
+  padding-block: var(--espaco-xl);
+  border-top: 1px solid var(--cor-fio);
+}
+
+.introducao {
+  margin-top: var(--espaco-xs);
+  max-width: 62ch;
+  color: var(--cor-tinta-secundaria);
+}
+
+/* Cores */
+.amostras {
+  list-style: none;
+  padding: 0;
+  margin: var(--espaco-lg) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: var(--espaco-md) var(--espaco-lg);
+}
+
+.amostra {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--espaco-sm);
+  align-items: center;
+}
+
+.amostra .nomeDaCor {
+  display: block;
+  font: var(--tipo-apoio);
+  font-weight: 600;
+}
+
+.amostra :global(.t-nota) {
+  display: block;
+}
+
+.pastilha {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--canto-controle);
+  border: 1px solid var(--cor-fio);
+}
+
+/* Tipografia: o exemplo à esquerda e a descrição à direita; uma coluna no celular. */
+.tipos {
+  list-style: none;
+  padding: 0;
+  margin: var(--espaco-lg) 0 0;
+  display: grid;
+}
+
+.tipos > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  gap: var(--espaco-lg);
+  align-items: baseline;
+  padding-block: var(--espaco-md);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.tipos > li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 40rem) {
+  .tipos > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-2xs);
+  }
+}
