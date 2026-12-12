@@ -608,10 +608,10 @@ T29, T30 e T31 não dependem de nenhuma tarefa desta fase.
 
 **Done when**:
 
-- [ ] `test_fund_23_acoes_fixadas_por_sha`, `test_fund_24_permissoes_minimas`, `test_fund_25_checkout_sem_credenciais`, `test_fund_25_sem_pull_request_target` e `test_fund_28_artefatos_ate_14_dias` passam
-- [ ] O zizmor passa sem achados
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
-- [ ] Test count: 19 tests pass (no silent deletions)
+- [x] `test_fund_23_acoes_fixadas_por_sha`, `test_fund_24_permissoes_minimas`, `test_fund_25_checkout_sem_credenciais`, `test_fund_25_sem_pull_request_target` e `test_fund_28_artefatos_ate_14_dias` passam (e `test_ha_workflows`, para os outros não passarem com a pasta vazia)
+- [x] O zizmor passa sem achados (e acusa 5 achados altos numa cópia com `actions/checkout@v7` no lugar do commit); o gitleaks varreu os 72 commits do histórico sem achar segredo
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-backend.sh`
+- [x] Test count: 19 tests pass (no silent deletions). Na prática, 24 funções de teste e 29 execuções no backend. Ações: checkout 7.0.1 e upload-artifact 7.0.2, publicadas há mais de 7 dias; gitleaks 8.30.1 por digest. No CI, cada job libera escrita nas três pastas montadas antes de rodar, porque o checkout é do UID 1001 e o contêiner roda como 1000 (achado 4 da revisão da fase 4)
 
 **Tests**: unit
 **Gate**: backend

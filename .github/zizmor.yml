@@ -1,0 +1,7 @@
+# Configuração do zizmor (seção 6.E.4): toda ação, inclusive as do próprio
+# GitHub, fixada pelo commit completo (RNF-74).
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "*": hash-pin
