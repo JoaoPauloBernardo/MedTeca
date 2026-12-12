@@ -133,9 +133,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-01`, `SD-06`, `SD-12` e `SD-14` passam em `frontend/src/estilos/tokens.test.ts`
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Testes `SD-01`, `SD-06`, `SD-12` e `SD-14` passam em `frontend/src/estilos/tokens.test.ts` (35 testes; cada cor é `light-dark(claro, escuro)`, e o `color-scheme` da raiz escolhe o modo)
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 9 para 44
 
 **Tests**: unit
 **Gate**: frontend

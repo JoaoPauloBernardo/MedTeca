@@ -1,0 +1,77 @@
+/*
+ * Tokens do sistema de design do MedTeca (D-028, D-029). Os valores vêm de
+ * docs/design-e-ux.md, seções 2 a 4; onde as páginas de docs/design/
+ * divergem, vale o documento.
+ *
+ * Aparência: cada cor é light-dark(claro, escuro), e o color-scheme da raiz
+ * escolhe o valor. Sem atributo, a raiz segue o aparelho; o atributo
+ * data-aparencia="claro" ou "escuro" fixa um modo (SD-02 a SD-04).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Cores (seção 2) */
+  --cor-papel: light-dark(oklch(98.6% 0.006 160), oklch(17% 0.015 165));
+  --cor-superficie: light-dark(oklch(96.5% 0.01 160), oklch(21% 0.018 165));
+  --cor-fio: light-dark(oklch(89% 0.014 160), oklch(31% 0.02 165));
+  --cor-tinta: light-dark(oklch(23% 0.02 165), oklch(94% 0.008 160));
+  --cor-tinta-secundaria: light-dark(oklch(49% 0.02 165), oklch(72% 0.015 160));
+  --cor-esmeralda: light-dark(oklch(40% 0.11 163), oklch(68% 0.14 160));
+  --cor-esmeralda-toque: light-dark(oklch(35% 0.1 163), oklch(74% 0.13 160));
+  --cor-sobre-esmeralda: light-dark(oklch(99% 0.005 160), oklch(18% 0.02 165));
+  --cor-foco: light-dark(oklch(55% 0.14 163), oklch(82% 0.11 163));
+  --cor-acerto: light-dark(oklch(46% 0.12 150), oklch(78% 0.12 150));
+  --cor-erro: light-dark(oklch(48% 0.16 18), oklch(74% 0.13 20));
+  --cor-atencao: light-dark(oklch(52% 0.12 70), oklch(80% 0.12 80));
+  --cor-sobre-status: light-dark(oklch(99% 0.005 160), oklch(17% 0.015 165));
+  --cor-destaque: light-dark(oklch(91% 0.05 163), oklch(34% 0.06 163));
+  --cor-texto-destaque: light-dark(oklch(23% 0.02 165), oklch(94% 0.008 160));
+  /* No escuro, "Teca" fica em casca de ovo. */
+  --cor-teca: light-dark(oklch(44% 0.16 305), oklch(94% 0.025 85));
+  --cor-fita: light-dark(oklch(44% 0.16 305), oklch(76% 0.11 305));
+  /* A capa e os textos sobre ela não mudam entre os modos. */
+  --cor-capa: oklch(28% 0.12 305);
+  --cor-verde-capa: oklch(63% 0.15 160);
+  --cor-casca-de-ovo: oklch(94% 0.025 85);
+
+  /* Tipografia (seção 3), em rem para acompanhar a letra do aparelho. Cada
+     papel é um valor da propriedade font: peso tamanho/entrelinha fonte. */
+  --fonte-leitura: "Literata Variable", ui-serif, Georgia, serif;
+  --fonte-interface: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --tipo-figura: 600 3.25rem/1 var(--fonte-leitura);
+  --tipo-titulo: 600 1.75rem/1.15 var(--fonte-leitura);
+  --tipo-secao: 600 1.1875rem/1.25 var(--fonte-leitura);
+  --tipo-leitura: 400 1.0625rem/1.6 var(--fonte-leitura);
+  --tipo-interface: 400 1rem/1.45 var(--fonte-interface);
+  --tipo-interface-forte: 600 1rem/1.45 var(--fonte-interface);
+  --tipo-apoio: 400 0.875rem/1.5 var(--fonte-interface);
+  --tipo-nota: 500 0.8125rem/1.5 var(--fonte-interface);
+
+  /* Espaço, forma e toque (seção 4) */
+  --espaco-2xs: 4px;
+  --espaco-xs: 8px;
+  --espaco-sm: 12px;
+  --espaco-md: 16px;
+  --espaco-lg: 24px;
+  --espaco-xl: 40px;
+  --espaco-2xl: 64px;
+  --canto-controle: 8px;
+  --canto-painel: 14px;
+  --canto-etiqueta: 6px;
+  --canto-redondo: 999px;
+  --alvo-toque: 44px;
+
+  /* Movimento (seção 4): começa rápido e assenta devagar. */
+  --duracao-cor: 120ms;
+  --duracao-aparecer: 220ms;
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-aparencia="claro"] {
+  color-scheme: light;
+}
+
+:root[data-aparencia="escuro"] {
+  color-scheme: dark;
+}
