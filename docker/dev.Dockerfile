@@ -7,13 +7,13 @@
 # Dependabot, com a mesma espera.
 
 # Node 26.13.0 (LTS ativa), Debian 13 (trixie); publicado em 2026-11-05.
-FROM node:26.13.0-trixie-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072 AS node
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS node
 # O Node depende da libatomic, que a imagem do Python não traz; ela sai
 # daqui para não abrir outra fonte de pacotes (seção 6.E.1).
 RUN mkdir /bibliotecas && cp -L /usr/lib/*-linux-gnu/libatomic.so.1 /bibliotecas/
 
 # Python 3.15.1, Debian 13 (trixie); publicado em 2026-10-24.
-FROM python:3.15.1-slim-trixie@sha256:533b0b2f9b5d46fd097091cf826f27902f1d6c3bca714b6dc74551356aa97a51
+FROM python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 # Node e npm vêm da imagem oficial do Node, no mesmo Debian.
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
