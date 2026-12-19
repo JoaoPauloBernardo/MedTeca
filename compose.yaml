@@ -116,7 +116,7 @@ services:
     #   docker compose --profile e2e run --rm e2e
     # Playwright 1.65.1, Ubuntu 24.04 (noble); publicada em 2026-11-13. A versão
     # é a mesma do @playwright/test do frontend.
-    image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     profiles: [e2e]
     init: true
     user: pwuser
