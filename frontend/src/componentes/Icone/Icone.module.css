@@ -1,0 +1,11 @@
+/* Ícone em contorno, na cor do texto. O tamanho em rem cresce com a letra do aparelho. */
+.icone {
+  flex: none;
+  width: var(--tamanho-do-icone, 1.25rem);
+  height: var(--tamanho-do-icone, 1.25rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

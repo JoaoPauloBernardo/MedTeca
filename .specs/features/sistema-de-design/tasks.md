@@ -302,9 +302,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Teste `Icone: decorativo e escondido do leitor de tela` passa para cada nome de ícone
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Teste `Icone: decorativo e escondido do leitor de tela` passa para cada nome de ícone
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 51 para 58
 
 **Tests**: unit
 **Gate**: frontend
