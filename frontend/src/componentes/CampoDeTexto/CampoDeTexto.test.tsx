@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from "@testing-library/react";
+import { createRef } from "react";
 import { afterEach, expect, test } from "vitest";
 
 import { clicar, digitar, focar } from "../gestos";
@@ -69,6 +70,23 @@ test("SD-27: erro marca aria-invalid e liga a mensagem", () => {
   expect(campo.getAttribute("aria-invalid")).not.toBe("true");
   expect(screen.queryByText(erro)).toBeNull();
   expect(descricao(campo)).toEqual([]);
+});
+
+test("SD-27: com erro e ajuda juntos, o leitor de tela ouve os dois", () => {
+  render(<CampoDeTexto rotulo="E-mail" ajuda="Usamos para entrar." erro="Confira o e-mail." />);
+
+  const textos = descricao(screen.getByRole("textbox", { name: "E-mail" }));
+  expect(textos).toHaveLength(2);
+  expect(textos).toEqual(expect.arrayContaining(["Usamos para entrar.", "Confira o e-mail."]));
+});
+
+test("SD-27: a tela consegue levar o foco ao campo com erro", () => {
+  const entrada = createRef<HTMLInputElement>();
+  render(<CampoDeTexto rotulo="E-mail" erro="Confira o e-mail." refDaEntrada={entrada} />);
+
+  if (entrada.current) focar(entrada.current);
+
+  expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "E-mail" }));
 });
 
 test("SD-28: campo desabilitado não aceita digitação", () => {

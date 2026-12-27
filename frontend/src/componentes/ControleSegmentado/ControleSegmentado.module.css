@@ -64,3 +64,13 @@
   outline: 2px solid var(--cor-foco);
   outline-offset: 2px;
 }
+
+/* No alto contraste, o navegador troca as cores e a escolha sumiria; ela
+   passa a usar as cores de seleção do próprio sistema. */
+@media (forced-colors: active) {
+  .botao[data-selected] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

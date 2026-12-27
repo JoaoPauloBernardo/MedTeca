@@ -1,6 +1,6 @@
 /*
- * Filtro (seção 5 de docs/design-e-ux.md). O data-estado só existe na
- * demonstração, para mostrar parado o foco ou o mouse por cima.
+ * Filtro (seção 5 de docs/design-e-ux.md). Só a demonstração usa o
+ * atributo data-estado, para mostrar parado o foco ou o mouse por cima.
  */
 
 .filtro {
@@ -31,7 +31,8 @@
 /*
  * O filtro desenhado tem 40 px de altura; esta camada invisível leva a área
  * de toque aos 44 px. Ela passa 1 px a mais de cada lado porque começa por
- * dentro da borda.
+ * dentro da borda. Entre duas linhas de filtros, deixe pelo menos 4 px: com
+ * menos, as áreas se sobrepõem.
  */
 .filtro::before {
   content: "";

@@ -100,6 +100,43 @@ for (const [modo, esquema] of [
   });
 }
 
+test("SD-24: o rótulo de cada campo fica à vista, acima dele", async ({ page }) => {
+  const secao = await abrir(page);
+  const campos = await secao.getByRole("textbox").all();
+  expect(campos).toHaveLength(4);
+
+  for (const campo of campos) {
+    const id = await campo.getAttribute("id");
+    const rotulo = secao.locator(`label[for="${id ?? ""}"]`);
+    await expect(rotulo).toBeVisible();
+    const [doRotulo, doCampo] = [await rotulo.boundingBox(), await campo.boundingBox()];
+    if (doRotulo === null || doCampo === null) throw new Error("O campo não está na tela.");
+    expect(doRotulo.y + doRotulo.height).toBeLessThanOrEqual(doCampo.y);
+  }
+});
+
+test.describe("alto contraste", () => {
+  test.use({ contextOptions: { forcedColors: "active" } });
+
+  test("SD-29: em alto contraste, a opção escolhida continua diferente das outras", async ({
+    page,
+  }) => {
+    const grupo = segmentado(await abrir(page));
+    expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true);
+    const fundo = (opcao: string) =>
+      grupo.getByText(opcao).evaluate((no) => getComputedStyle(no).backgroundColor);
+
+    const [geral, treino, simulados] = [
+      await fundo("Geral"),
+      await fundo("Treino"),
+      await fundo("Simulados"),
+    ];
+    expect(treino).toBe(simulados);
+    expect(geral).not.toBe(treino);
+    expect(geral).toBe(await calculada(page, "Highlight"));
+  });
+});
+
 test("SD-30: setas movem a escolha", async ({ page }) => {
   const grupo = segmentado(await abrir(page));
   await grupo.getByRole("radio", { name: "Geral" }).focus();

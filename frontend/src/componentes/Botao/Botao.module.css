@@ -1,6 +1,6 @@
 /*
- * Botões (seções 4 e 5 de docs/design-e-ux.md). O data-estado só existe na
- * demonstração, para mostrar parado um estado que o React Aria marca com
+ * Botões (seções 4 e 5 de docs/design-e-ux.md). Só a demonstração usa o
+ * atributo data-estado, para mostrar parado um estado que o React Aria marca com
  * data-hovered, data-focus-visible ou data-pressed.
  */
 
@@ -57,11 +57,12 @@
   }
 }
 
-.botao:is([data-disabled], [data-pending]) {
+.botao[data-disabled] {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
+/* Sem opacidade: "Salvando" é um aviso que a pessoa precisa conseguir ler. */
 .botao[data-pending] {
   cursor: progress;
 }
@@ -75,6 +76,16 @@
   border-right-color: transparent;
   border-radius: var(--canto-redondo);
   animation: girar 0.8s linear infinite;
+}
+
+/* No alto contraste, o navegador pintaria também o lado transparente, e o
+   arco viraria um círculo, sem mostrar que gira. */
+@media (forced-colors: active) {
+  .indicador {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    border-right-color: transparent;
+  }
 }
 
 @keyframes girar {

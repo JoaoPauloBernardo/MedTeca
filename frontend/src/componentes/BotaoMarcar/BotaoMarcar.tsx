@@ -4,7 +4,11 @@ import botao from "../Botao/Botao.module.css";
 import { Icone } from "../Icone/Icone";
 import estilos from "./BotaoMarcar.module.css";
 
-type BotaoMarcarProps = Omit<ToggleButtonProps, "children" | "className" | "style">;
+// Sem aria-label nas props: o nome é sempre "Marcar" (SD-21).
+type BotaoMarcarProps = Omit<
+  ToggleButtonProps,
+  "children" | "className" | "style" | "aria-label" | "aria-labelledby"
+>;
 
 /**
  * Botão Marcar (REV-03), sobre o ToggleButton do React Aria: um botão

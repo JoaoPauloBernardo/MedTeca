@@ -289,7 +289,9 @@ A fundação deixou o MedTeca de pé, mas a página usa os estilos padrão do na
 
 ## Differences from the source
 
-Nenhuma diferença aprovada até aqui. Onde a página de referência divergir de `docs/design-e-ux.md`, vale o documento, que é a regra registrada nele; um desvio do que as capturas desenham, achado na implementação, volta ao usuário antes de entrar.
+- **Botão carregando sem a opacidade de 45%.** As quatro capturas `botoes-*` pintam "Salvando" com 45% de opacidade, o que deixa o rótulo com cerca de 2,3:1 de contraste. O app o mostra sem opacidade, com o indicador giratório, porque a pessoa precisa ler esse texto. Decidido por Claude em 2026-12-27, na ausência do usuário, que delegou as aprovações ("aprove tudo enquanto eu estiver fora"); aguarda a confirmação dele no pull request da fase 2.
+
+Onde a página de referência divergir de `docs/design-e-ux.md`, vale o documento, que é a regra registrada nele; um desvio do que as capturas desenham, achado na implementação, volta ao usuário antes de entrar.
 
 ## Sources
 

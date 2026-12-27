@@ -102,6 +102,63 @@ test("SD-18: carregando anuncia ocupado", () => {
   expect(regiaoViva()?.contains(anuncio)).toBe(true);
 });
 
+test("SD-18: o indicador giratório aparece só carregando", () => {
+  const { rerender } = render(<Botao>Responder</Botao>);
+  const botao = screen.getByRole("button");
+  // O indicador é o único filho do botão escondido do leitor de tela.
+  expect(botao.querySelector("[aria-hidden='true']")).toBeNull();
+
+  rerender(<Botao isPending>Salvando</Botao>);
+  expect(botao.querySelectorAll("[aria-hidden='true']")).toHaveLength(1);
+
+  rerender(<Botao>Responder</Botao>);
+  expect(botao.querySelector("[aria-hidden='true']")).toBeNull();
+});
+
+test("SD-18: desabilitado e carregando juntos, vale o carregando", () => {
+  render(
+    <Botao isPending isDisabled>
+      Salvando
+    </Botao>,
+  );
+  const botao = screen.getByRole("button", { name: "Salvando aguarde" });
+
+  focar(botao);
+
+  expect(document.activeElement).toBe(botao);
+  expect(botao.hasAttribute("disabled")).toBe(false);
+});
+
+test("SD-18: carregando, o botão de envio padrão do formulário fica desabilitado", () => {
+  // Pelo HTML, o Enter num campo aciona o primeiro botão de envio do
+  // formulário, e não faz nada se ele estiver desabilitado.
+  const enviosDe = (formulario: HTMLFormElement) =>
+    [...formulario.elements].filter(
+      (item) => item instanceof HTMLButtonElement && item.type === "submit",
+    ) as HTMLButtonElement[];
+  const tela = (carregando: boolean) => (
+    <form aria-label="Teste">
+      <Botao type="submit" isPending={carregando}>
+        Enviar
+      </Botao>
+    </form>
+  );
+  const { rerender } = render(tela(false));
+  const formulario = screen.getByRole<HTMLFormElement>("form");
+  expect(enviosDe(formulario).map((botao) => botao.disabled)).toEqual([false]);
+
+  rerender(tela(true));
+  expect(enviosDe(formulario).map((botao) => botao.disabled)).toEqual([true]);
+  // Quem usa a página continua vendo um botão só.
+  expect(screen.getAllByRole("button")).toHaveLength(1);
+});
+
+test("SD-27: o botão de envio deixa a conferência dos campos para a tela", () => {
+  render(<Botao type="submit">Enviar</Botao>);
+
+  expect(screen.getByRole<HTMLButtonElement>("button").formNoValidate).toBe(true);
+});
+
 test("SD-19: desabilitado ignora clique e teclado", () => {
   const aoAcionar = vi.fn();
   const { rerender } = render(<Botao onPress={aoAcionar}>Responder</Botao>);

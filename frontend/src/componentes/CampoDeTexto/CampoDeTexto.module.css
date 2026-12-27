@@ -1,6 +1,6 @@
 /*
- * Campo de texto (seção 5 de docs/design-e-ux.md). O data-estado só existe na
- * demonstração, para mostrar parado o foco ou o mouse por cima.
+ * Campo de texto (seção 5 de docs/design-e-ux.md). Só a demonstração usa
+ * o atributo data-estado, para mostrar parado o foco ou o mouse por cima.
  */
 
 .campo {

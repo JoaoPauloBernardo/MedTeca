@@ -53,6 +53,16 @@ test.describe("toque", () => {
   });
 });
 
+test("SD-18: carregando, o rótulo fica sem opacidade; desabilitado, com ela", async ({ page }) => {
+  const secao = await abrir(page);
+  const opacidade = (alvo: Locator) => alvo.evaluate((no) => getComputedStyle(no).opacity);
+
+  // Com opacidade, "Salvando" ficaria abaixo dos 4,5:1 que a WCAG pede de um texto.
+  expect(await opacidade(botao(secao, "Carregando", "Salvando"))).toBe("1");
+  const desabilitado = secao.getByRole("button", { name: "Responder", disabled: true });
+  expect(await opacidade(desabilitado.first())).toBe("0.45");
+});
+
 test("SD-20: pressionado, o botão fica com 98% do tamanho", async ({ page }) => {
   const secao = await abrir(page);
   const botoes = [

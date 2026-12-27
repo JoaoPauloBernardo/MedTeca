@@ -8,8 +8,9 @@ interface ControleSegmentadoProps<Valor extends string> {
   /** Mostra o rótulo acima do controle. Sem isso, só o leitor de tela o ouve. */
   rotuloVisivel?: boolean;
   opcoes: readonly { valor: Valor; rotulo: string }[];
-  /** A opção escolhida. É obrigatória: o controle nunca fica sem escolha. */
-  value: Valor;
+  /** A opção escolhida. É obrigatória: o controle nunca fica sem escolha.
+      NoInfer faz o TypeScript recusar um valor que não está nas opções. */
+  value: NoInfer<Valor>;
   onChange: (valor: Valor) => void;
 }
 

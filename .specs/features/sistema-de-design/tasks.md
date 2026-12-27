@@ -655,6 +655,8 @@ Proof: run e2e | ✓ [webkit-iphone] SD-17: toque no iPhone aciona uma vez
 Proof: run frontend | ✓ SD-18: carregando ignora acionamento
 Proof: run frontend | ✓ SD-18: carregando mantém o foco
 Proof: run frontend | ✓ SD-18: carregando anuncia ocupado
+Proof: run frontend | ✓ SD-18: o indicador giratório aparece só carregando
+Proof: run frontend | ✓ SD-18: carregando, o botão de envio padrão do formulário fica desabilitado
 
 **C19** - Desabilitado, o botão ignora clique e teclado (SD-19, P1 Botões AC 4)
 Proof: run frontend | ✓ SD-19: desabilitado ignora clique e teclado
@@ -697,6 +699,7 @@ Proof: run frontend | ✓ SD-28: filtro desabilitado ignora clique e teclado
 Proof: run frontend | ✓ SD-29: grupo com nome acessível
 Proof: run frontend | ✓ SD-29: exatamente uma opção escolhida
 Proof: run e2e | ✓ [chromium] SD-29: opção escolhida com fundo esmeralda
+Proof: run e2e | ✓ [chromium] SD-29: em alto contraste, a opção escolhida continua diferente das outras
 
 **C30** - Toque e setas do teclado passam a escolha do segmentado para a opção tocada ou alcançada (SD-30, P1 Campos AC 8)
 Proof: run e2e | ✓ [chromium] SD-30: setas movem a escolha
@@ -792,7 +795,7 @@ Proof: run e2e | ✓ [webkit-ipad] SD-48: escuro: FUND-16
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch worker 1 (fase 1, T1 a T9), na branch `feat/sistema-de-design-tokens`, a partir do commit da spec e das tarefas; returned (T1 a T9 em 65e980a); revisão independente da fase 1 feita, achados corrigidos em b7b6e6f; fase 1 na main (ef4f615). Batch worker 2 (fase 2, T10 a T18), na branch `feat/sistema-de-design-componentes`, a partir de ef4f615
+**Dispatched:** batch worker 1 (fase 1, T1 a T9), na branch `feat/sistema-de-design-tokens`, a partir do commit da spec e das tarefas; returned (T1 a T9 em 65e980a); revisão independente da fase 1 feita, achados corrigidos em b7b6e6f; fase 1 na main (ef4f615). Batch worker 2 (fase 2, T10 a T18), na branch `feat/sistema-de-design-componentes`, a partir de ef4f615; returned (T10 a T18 em 72f7617); revisão independente da fase 2 feita, achados corrigidos no commit seguinte
 **Walked:** none
 
 ---
