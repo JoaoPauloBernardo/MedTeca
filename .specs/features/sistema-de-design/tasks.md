@@ -464,9 +464,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-04: o controle Escuro fixa o escuro` e `SD-04: o controle Auto volta a seguir o aparelho` passam em `frontend/e2e/demonstracao-aparencia.spec.ts`
-- [ ] Gate check passes: o comando do portão e2e
-- [ ] Test count: nenhum teste de ponta a ponta some (no silent deletions)
+- [x] Testes `SD-04: o controle Escuro fixa o escuro` e `SD-04: o controle Auto volta a seguir o aparelho` passam em `frontend/e2e/demonstracao-aparencia.spec.ts`
+- [x] Gate check passes: o comando do portão e2e (Vitest 75; Playwright 114)
+- [x] Test count: nenhum teste de ponta a ponta some (no silent deletions): 105 para 114
 
 **Tests**: e2e
 **Gate**: e2e

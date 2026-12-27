@@ -1,3 +1,4 @@
+import { ControleDeAparencia } from "./ControleDeAparencia";
 import estilos from "./Demonstracao.module.css";
 import { SecaoBotoes } from "./SecaoBotoes";
 import { SecaoCampos } from "./SecaoCampos";
@@ -58,7 +59,10 @@ const CORES: { nome: string; papel: string; token: string }[] = [
 export function Demonstracao() {
   return (
     <main className={estilos.envoltorio}>
-      <h1 className={estilos.titulo}>Sistema de design</h1>
+      <div className={estilos.topo}>
+        <h1 className={estilos.titulo}>Sistema de design</h1>
+        <ControleDeAparencia />
+      </div>
 
       <section className={estilos.faixa} aria-labelledby="h-cores">
         <h2 id="h-cores" className="t-titulo">

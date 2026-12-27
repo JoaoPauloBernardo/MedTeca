@@ -21,12 +21,20 @@
   }
 }
 
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  padding-block-end: var(--espaco-xl);
+}
+
 .titulo {
   font: var(--tipo-figura);
   /* Degraus em rem, e não vw, para dobrar com a letra do aparelho (SD-07). */
   font-size: 2rem;
   letter-spacing: -0.015em;
-  padding-block-end: var(--espaco-xl);
 }
 
 @media (min-width: 40em) {
