@@ -1,0 +1,61 @@
+/*
+ * Filtro (seção 5 de docs/design-e-ux.md). O data-estado só existe na
+ * demonstração, para mostrar parado o foco ou o mouse por cima.
+ */
+
+.filtro {
+  --altura: 40px;
+  --tamanho-do-icone: 1rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2xs);
+  min-width: var(--alvo-toque);
+  min-height: var(--altura);
+  padding: var(--espaco-2xs) var(--espaco-sm);
+  border: 1px solid var(--cor-tinta-secundaria);
+  border-radius: var(--canto-etiqueta);
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font: var(--tipo-apoio);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duracao-cor) var(--curva),
+    border-color var(--duracao-cor) var(--curva);
+}
+
+/*
+ * O filtro desenhado tem 40 px de altura; esta camada invisível leva a área
+ * de toque aos 44 px. Ela passa 1 px a mais de cada lado porque começa por
+ * dentro da borda.
+ */
+.filtro::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--altura) - var(--alvo-toque)) / 2 - 1px);
+}
+
+.filtro:is([data-hovered], [data-estado="hover"]) {
+  background: var(--cor-superficie);
+}
+
+.filtro[data-selected] {
+  border-color: var(--cor-tinta);
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+
+.filtro:is([data-focus-visible], [data-estado="foco"]) {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.filtro[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
