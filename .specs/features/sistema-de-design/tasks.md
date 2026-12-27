@@ -322,9 +322,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-17: clique aciona uma vez`, `SD-17: Enter aciona uma vez`, `SD-17: Espaço aciona uma vez`, `SD-18: carregando ignora acionamento`, `SD-18: carregando mantém o foco`, `SD-18: carregando anuncia ocupado` e `SD-19: desabilitado ignora clique e teclado` passam
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Testes `SD-17: clique aciona uma vez`, `SD-17: Enter aciona uma vez`, `SD-17: Espaço aciona uma vez`, `SD-18: carregando ignora acionamento`, `SD-18: carregando mantém o foco`, `SD-18: carregando anuncia ocupado` e `SD-19: desabilitado ignora clique e teclado` passam
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh` (Vitest 65)
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 58 para 65
 
 **Tests**: unit
 **Gate**: frontend

@@ -1,0 +1,84 @@
+/*
+ * Botões (seções 4 e 5 de docs/design-e-ux.md). O data-estado só existe na
+ * demonstração, para mostrar parado um estado que o React Aria marca com
+ * data-hovered, data-focus-visible ou data-pressed.
+ */
+
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-xs);
+  /* 48 px, acima do alvo de toque. É um mínimo: o botão cresce com a letra. */
+  min-height: calc(var(--alvo-toque) + var(--espaco-2xs));
+  padding: var(--espaco-2xs) var(--espaco-lg);
+  border: 1px solid transparent;
+  border-radius: var(--canto-controle);
+  font: var(--tipo-interface-forte);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duracao-cor) var(--curva),
+    border-color var(--duracao-cor) var(--curva),
+    transform var(--duracao-cor) var(--curva);
+}
+
+.principal {
+  background: var(--cor-esmeralda);
+  color: var(--cor-sobre-esmeralda);
+}
+
+.principal:is([data-hovered], [data-pressed], [data-estado="hover"], [data-estado="pressionado"]) {
+  background: var(--cor-esmeralda-toque);
+}
+
+.secundario {
+  padding-inline: var(--espaco-md);
+  border-color: var(--cor-fio);
+  background: transparent;
+  color: var(--cor-tinta);
+}
+
+.secundario:is([data-hovered], [data-pressed], [data-estado="hover"], [data-estado="pressionado"]) {
+  background: var(--cor-superficie);
+}
+
+.botao:is([data-focus-visible], [data-estado="foco"]) {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* Encolher é movimento: some com "reduzir movimento" ligado (SD-15). */
+@media (prefers-reduced-motion: no-preference) {
+  .botao:is([data-pressed], [data-estado="pressionado"]) {
+    transform: scale(0.98);
+  }
+}
+
+.botao:is([data-disabled], [data-pending]) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.botao[data-pending] {
+  cursor: progress;
+}
+
+/* Indicador giratório do carregando; parado com "reduzir movimento" (base.css). */
+.indicador {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--canto-redondo);
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
