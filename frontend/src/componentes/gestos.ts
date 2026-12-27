@@ -42,3 +42,11 @@ export function apertar(tecla: "Enter" | " "): void {
   const subiu = fireEvent.keyUp(alvo, { key: tecla });
   if (tecla === " " && desceu && subiu) fireEvent.click(alvo);
 }
+
+/** Digita em quem tem o foco, como o teclado faz: sem um campo com o foco, nada acontece. */
+export function digitar(texto: string): void {
+  const alvo = document.activeElement;
+  if (alvo instanceof HTMLInputElement) {
+    fireEvent.input(alvo, { target: { value: alvo.value + texto } });
+  }
+}

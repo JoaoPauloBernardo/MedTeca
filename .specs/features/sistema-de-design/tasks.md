@@ -362,9 +362,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-24: rótulo associado e visível`, `SD-24: ajuda ligada por aria-describedby`, `SD-27: erro marca aria-invalid e liga a mensagem` e `SD-28: campo desabilitado não aceita digitação` passam
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Testes `SD-24: rótulo associado e visível`, `SD-24: ajuda ligada por aria-describedby`, `SD-27: erro marca aria-invalid e liga a mensagem` e `SD-28: campo desabilitado não aceita digitação` passam
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 67 para 71
 
 **Tests**: unit
 **Gate**: frontend

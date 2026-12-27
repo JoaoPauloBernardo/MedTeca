@@ -1,0 +1,78 @@
+/*
+ * Campo de texto (seção 5 de docs/design-e-ux.md). O data-estado só existe na
+ * demonstração, para mostrar parado o foco ou o mouse por cima.
+ */
+
+.campo {
+  display: grid;
+  gap: var(--espaco-2xs);
+}
+
+.rotulo {
+  font: var(--tipo-apoio);
+  font-weight: 600;
+}
+
+.entrada {
+  width: 100%;
+  min-width: 0;
+  /* 48 px, acima do alvo de toque. É um mínimo: o campo cresce com a letra. */
+  min-height: calc(var(--alvo-toque) + var(--espaco-2xs));
+  padding: var(--espaco-2xs) var(--espaco-sm);
+  border: 1px solid var(--cor-tinta-secundaria);
+  border-radius: var(--canto-controle);
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font: var(--tipo-interface);
+  transition:
+    border-color var(--duracao-cor) var(--curva),
+    box-shadow var(--duracao-cor) var(--curva);
+}
+
+.entrada::placeholder {
+  color: var(--cor-tinta-secundaria);
+  opacity: 1;
+}
+
+.entrada[data-hovered],
+.campo[data-estado="hover"] .entrada {
+  border-color: var(--cor-tinta);
+}
+
+/* No campo, o anel aparece também com o clique: mostra onde a digitação vai cair. */
+.entrada[data-focused],
+.campo[data-estado="foco"] .entrada {
+  border-color: var(--cor-tinta);
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 1px;
+}
+
+/* A borda do erro tem 2 px: a do campo e um traço por dentro, para o texto não andar. */
+.campo .entrada[data-invalid] {
+  border-color: var(--cor-erro);
+  box-shadow: inset 0 0 0 1px var(--cor-erro);
+}
+
+.entrada[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ajuda {
+  font: var(--tipo-apoio);
+  color: var(--cor-tinta-secundaria);
+}
+
+.erro {
+  --tamanho-do-icone: 1.125rem;
+  display: flex;
+  gap: var(--espaco-2xs);
+  align-items: flex-start;
+  font: var(--tipo-apoio);
+  font-weight: 600;
+  color: var(--cor-erro);
+}
+
+.erro svg {
+  margin-top: 1px;
+}
