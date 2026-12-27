@@ -1,0 +1,66 @@
+/* Controle segmentado (seção 5 de docs/design-e-ux.md). */
+
+.grupo {
+  display: grid;
+  gap: var(--espaco-2xs);
+  justify-items: start;
+}
+
+.rotulo {
+  font: var(--tipo-apoio);
+  font-weight: 600;
+}
+
+.trilho {
+  display: flex;
+  /* Com a letra grande, as opções que não cabem descem de linha. */
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  padding: var(--espaco-2xs);
+  border: 1px solid var(--cor-fio);
+  /* O canto de fora acompanha o de dentro, a um espaço de distância. */
+  border-radius: calc(var(--canto-etiqueta) + var(--espaco-2xs));
+  background: var(--cor-superficie);
+}
+
+.opcao {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.botao {
+  /* O React Aria põe o input escondido dentro da opção, e é ele que recebe o foco. */
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-width: var(--alvo-toque);
+  min-height: var(--alvo-toque);
+  padding: var(--espaco-2xs) var(--espaco-md);
+  border-radius: var(--canto-etiqueta);
+  font: var(--tipo-apoio);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duracao-cor) var(--curva),
+    color var(--duracao-cor) var(--curva);
+}
+
+.botao[data-hovered] {
+  background: var(--cor-fio);
+}
+
+.botao[data-selected] {
+  background: var(--cor-esmeralda);
+  color: var(--cor-sobre-esmeralda);
+}
+
+/* O anel fica na opção inteira, por cima das vizinhas. */
+.botao[data-focus-visible] {
+  z-index: 1;
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}

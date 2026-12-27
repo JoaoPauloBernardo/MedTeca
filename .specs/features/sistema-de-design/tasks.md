@@ -402,9 +402,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-29: grupo com nome acessível` e `SD-29: exatamente uma opção escolhida` passam
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Testes `SD-29: grupo com nome acessível` e `SD-29: exatamente uma opção escolhida` passam
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 73 para 75
 
 **Tests**: unit
 **Gate**: frontend
