@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Ícone do MedTeca (D-028; docs/design-e-ux.md, seção 1), igual no claro e no escuro. -->
+  <!-- Fundo branco com canto de raio 27. -->
+  <rect width="120" height="120" rx="27" fill="oklch(99.5% 0.002 160)"/>
+  <!-- Aro esmeralda: centro no meio, raio 34, traço 5. -->
+  <circle cx="60" cy="60" r="34" fill="none" stroke="oklch(40% 0.11 163)" stroke-width="5"/>
+  <!-- M da Literata 600 com 40 de corpo, em contorno: o ícone da aba não carrega fonte. -->
+  <path fill="oklch(40% 0.11 163)" d="M42.17 73.5L42.17 71.82L44.16 71.52Q44.93 71.39 45.16 70.96Q45.39 70.53 45.43 69.56L46.68 48.84Q46.75 47.85 46.49 47.47Q46.23 47.1 45.39 46.98L43.37 46.69L43.37 45.01L53.21 45.01L60.01 63.82L60.13 63.66L67.13 45.01L76.62 45.01L76.62 46.69L74.49 46.98Q73.84 47.06 73.54 47.4Q73.24 47.74 73.3 48.91L74.55 69.62Q74.61 70.62 74.84 71.01Q75.07 71.4 75.87 71.52L77.9 71.83L77.9 73.5L65.69 73.5L65.69 71.82L67.94 71.5Q68.64 71.39 68.91 71.03Q69.18 70.67 69.1 69.6L67.92 49.16L67.87 49.03L60.42 68.98L56.72 68.98L49.21 49.02L49.16 49.15L47.98 69.6Q47.94 70.5 48.12 70.94Q48.29 71.38 49.23 71.52L51.3 71.83L51.3 73.5L42.17 73.5Z"/>
+  <!-- Fio de borda claro. -->
+  <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="26.25" fill="none" stroke="oklch(88% 0.01 160)" stroke-width="1.5"/>
+  <!-- Fita roxa: de x = 80 a 93, da borda de cima até y = 23,5, com recorte em V até y = 18. -->
+  <path fill="oklch(44% 0.16 305)" d="M80 0H93V23.5L86.5 18L80 23.5Z"/>
+</svg>
