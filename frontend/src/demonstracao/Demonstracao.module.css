@@ -138,3 +138,8 @@
 .estado figcaption {
   text-align: center;
 }
+
+/* 300 px com a letra no tamanho padrão; cresce com ela, até a largura da tela. */
+.campo {
+  width: min(100%, 18.75rem);
+}

@@ -443,10 +443,10 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-26`, `SD-29: opção escolhida com fundo esmeralda`, `SD-30: setas movem a escolha` e `SD-30: toque move a escolha` passam em `frontend/e2e/demonstracao-campos.spec.ts`
-- [ ] A seção fica como em `.specs/features/sistema-de-design/captures/campos-390-claro.png`, `campos-390-escuro.png`, `campos-1280-claro.png` e `campos-1280-escuro.png`, conferido no navegador
-- [ ] Gate check passes: o comando do portão e2e
-- [ ] Test count: nenhum teste de ponta a ponta some (no silent deletions)
+- [x] Testes `SD-26`, `SD-29: opção escolhida com fundo esmeralda`, `SD-30: setas movem a escolha` e `SD-30: toque move a escolha` passam em `frontend/e2e/demonstracao-campos.spec.ts`
+- [x] A seção fica como em `.specs/features/sistema-de-design/captures/campos-390-claro.png`, `campos-390-escuro.png`, `campos-1280-claro.png` e `campos-1280-escuro.png`, conferido no navegador (diferença de até 7 px na posição vertical e legendas em peso 500, que vêm das entrelinhas e pesos dos tokens)
+- [x] Gate check passes: o comando do portão e2e (Vitest 75; Playwright 105)
+- [x] Test count: nenhum teste de ponta a ponta some (no silent deletions): 87 para 105
 
 **Tests**: e2e
 **Gate**: e2e

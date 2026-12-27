@@ -1,5 +1,6 @@
 import estilos from "./Demonstracao.module.css";
 import { SecaoBotoes } from "./SecaoBotoes";
+import { SecaoCampos } from "./SecaoCampos";
 
 // Cores da seção 2 de docs/design-e-ux.md: nome, papel e token.
 const CORES: { nome: string; papel: string; token: string }[] = [
@@ -125,6 +126,7 @@ export function Demonstracao() {
       </section>
 
       <SecaoBotoes />
+      <SecaoCampos />
     </main>
   );
 }
