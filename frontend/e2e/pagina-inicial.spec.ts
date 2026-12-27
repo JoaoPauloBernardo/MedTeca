@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { calculada } from "./apoio";
+
 // A página inicial de ponta a ponta: navegador, Vite, Django e PostgreSQL de
 // verdade, nos três perfis do playwright.config.ts (D-026). Cada verificação
 // da fundação roda também com o aparelho no escuro (SD-48).
@@ -128,22 +130,6 @@ const CORES = {
     teca: "oklch(94% 0.025 85)",
   },
 };
-
-/**
- * Como o navegador escreve uma cor depois de calculada. Comparar com um
- * elemento de referência na mesma página evita depender do jeito de cada
- * navegador escrever oklch.
- */
-async function calculada(page: Page, cor: string): Promise<string> {
-  return page.evaluate((valor) => {
-    const referencia = document.createElement("div");
-    referencia.style.color = valor;
-    document.body.append(referencia);
-    const resultado = getComputedStyle(referencia).color;
-    referencia.remove();
-    return resultado;
-  }, cor);
-}
 
 for (const [modo, esquema] of [
   ["claro", "light"],

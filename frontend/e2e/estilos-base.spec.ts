@@ -1,26 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { calculada } from "./apoio";
+
 // Estilos base na página inicial (SD-02 a SD-04, SD-09 e SD-10), nos três
 // perfis do playwright.config.ts.
 
 const PAPEL = { claro: "oklch(98.6% 0.006 160)", escuro: "oklch(17% 0.015 165)" };
 const TINTA = { claro: "oklch(23% 0.02 165)", escuro: "oklch(94% 0.008 160)" };
-
-/**
- * Como o navegador escreve uma cor depois de calculada. Cada navegador tem o
- * seu jeito de escrever oklch; comparar com um elemento de referência na mesma
- * página evita depender disso.
- */
-async function calculada(page: Page, cor: string): Promise<string> {
-  return page.evaluate((valor) => {
-    const referencia = document.createElement("div");
-    referencia.style.color = valor;
-    document.body.append(referencia);
-    const resultado = getComputedStyle(referencia).color;
-    referencia.remove();
-    return resultado;
-  }, cor);
-}
 
 /** Fundo e cor do texto do body, como o navegador calculou. */
 async function papelETinta(page: Page): Promise<{ papel: string; tinta: string }> {

@@ -422,10 +422,10 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-17: toque no iPhone aciona uma vez`, `SD-20`, `SD-21: toque no iPhone alterna o Marcar` e `SD-22` passam em `frontend/e2e/demonstracao-botoes.spec.ts`
-- [ ] A seção fica como em `.specs/features/sistema-de-design/captures/botoes-390-claro.png`, `botoes-390-escuro.png`, `botoes-1280-claro.png` e `botoes-1280-escuro.png`, conferido no navegador
-- [ ] Gate check passes: o comando do portão e2e
-- [ ] Test count: nenhum teste de ponta a ponta some (no silent deletions)
+- [x] Testes `SD-17: toque no iPhone aciona uma vez`, `SD-20`, `SD-21: toque no iPhone alterna o Marcar` e `SD-22` passam em `frontend/e2e/demonstracao-botoes.spec.ts`
+- [x] A seção fica como em `.specs/features/sistema-de-design/captures/botoes-390-claro.png`, `botoes-390-escuro.png`, `botoes-1280-claro.png` e `botoes-1280-escuro.png`, conferido no navegador (diferença de 1 a 4 px na altura e legendas em peso 500, que vêm dos tokens de Título de seção e de Nota)
+- [x] Gate check passes: o comando do portão e2e (Vitest 75; Playwright 87)
+- [x] Test count: nenhum teste de ponta a ponta some (no silent deletions): 72 para 87
 
 **Tests**: e2e
 **Gate**: e2e

@@ -113,3 +113,28 @@
     gap: var(--espaco-2xs);
   }
 }
+
+/* Estados: cada componente com o nome do estado embaixo. */
+.subtitulo {
+  margin-top: var(--espaco-xl);
+  font: var(--tipo-secao);
+}
+
+.estados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espaco-lg) var(--espaco-md);
+  margin-top: var(--espaco-md);
+}
+
+.estado {
+  display: grid;
+  justify-items: center;
+  gap: var(--espaco-xs);
+  margin: 0;
+}
+
+.estado figcaption {
+  text-align: center;
+}
