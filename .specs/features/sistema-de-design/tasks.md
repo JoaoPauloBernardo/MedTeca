@@ -792,7 +792,7 @@ Proof: run e2e | ✓ [webkit-ipad] SD-48: escuro: FUND-16
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch worker 1 (fase 1, T1 a T9), na branch `feat/sistema-de-design-tokens`, a partir do commit da spec e das tarefas; returned (T1 a T9 em 65e980a); revisão independente da fase 1 feita, achados corrigidos no commit seguinte
+**Dispatched:** batch worker 1 (fase 1, T1 a T9), na branch `feat/sistema-de-design-tokens`, a partir do commit da spec e das tarefas; returned (T1 a T9 em 65e980a); revisão independente da fase 1 feita, achados corrigidos em b7b6e6f; fase 1 na main (ef4f615). Batch worker 2 (fase 2, T10 a T18), na branch `feat/sistema-de-design-componentes`, a partir de ef4f615
 **Walked:** none
 
 ---
