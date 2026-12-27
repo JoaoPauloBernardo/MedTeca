@@ -1,0 +1,9 @@
+/* Marcada: borda e ícone de fita na cor Fita (SD-22). O resto vem do botão secundário. */
+.marcar[data-selected] {
+  border-color: var(--cor-fita);
+}
+
+.marcar[data-selected] svg {
+  fill: var(--cor-fita);
+  stroke: var(--cor-fita);
+}

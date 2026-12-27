@@ -342,9 +342,9 @@ T19 -> T20 -> T21 -> T22 -> T23
 
 **Done when**:
 
-- [ ] Testes `SD-21: alterna marcado e desmarcado` e `SD-21: rótulo continua Marcar` passam
-- [ ] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
-- [ ] Test count: a contagem do Vitest só cresce (no silent deletions)
+- [x] Testes `SD-21: alterna marcado e desmarcado` e `SD-21: rótulo continua Marcar` passam
+- [x] Gate check passes: `docker compose run --rm dev scripts/portoes-frontend.sh`
+- [x] Test count: a contagem do Vitest só cresce (no silent deletions): 65 para 67
 
 **Tests**: unit
 **Gate**: frontend
